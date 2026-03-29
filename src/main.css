@@ -1,0 +1,20 @@
+/* Mantine styles by module */
+@import '@mantine/core/styles.css';
+@import '@mantine/dates/styles.css';
+@import '@mantine/notifications/styles.css';
+
+/* Font sources */
+@import '@fontsource-variable/geist';
+
+/* Custom base styles */
+@import 'assets/styles/global.scss';
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--kyra-primary-000);
+}

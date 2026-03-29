@@ -1,0 +1,7 @@
+{
+  "routes": {
+    "main": "Principal",
+    "routeA": "Ruta AA",
+    "routeB": "Ruta BB"
+  }
+}
