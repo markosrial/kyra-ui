@@ -1,0 +1,11 @@
+.root {
+  background-color: var(--kyra-primary-300) !important;
+
+  :global(.mantine-Menu-label) {
+    color: var(--kyra-primary-900) !important;
+  }
+}
+
+.item:hover {
+  background-color: var(--kyra-primary-200) !important;
+}

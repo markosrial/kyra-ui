@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="240" height="240" viewBox="0 0 240 240" role="img"
+     aria-label="KYRA logo">
+    <rect width="240" height="240" rx="24" fill="#F6EFEA"/>
+    <rect x="80" y="40" width="20" height="160" rx="4" fill="#4B3B35"/>
+    <path d="M100 110 L170 60 Q175 57 178 60 L170 90 L100 130 Z" fill="#4B3B35"/>
+    <path d="M100 130 L170 180 Q175 183 178 180 L170 150 L100 110 Z" fill="#4B3B35"/>
+    <path d="M100 110 L170 150" stroke="#E3D5CC" stroke-width="2" stroke-linecap="round"/>
+    <rect x="84" y="45" width="3" height="150" fill="#DCCEC4" opacity="0.6"/>
+</svg>

@@ -1,0 +1,57 @@
+$spacings: (
+        'xs': var(--mantine-spacing-xs),
+        'sm': var(--mantine-spacing-sm),
+        'md': var(--mantine-spacing-md),
+        'lg': var(--mantine-spacing-lg),
+        'xl': var(--mantine-spacing-xl)
+);
+
+@each $name, $value in $spacings {
+  .pt-#{$name} {
+    padding-top: $value;
+  }
+  .pb-#{$name} {
+    padding-bottom: $value;
+  }
+  .pl-#{$name} {
+    padding-left: $value;
+  }
+  .pr-#{$name} {
+    padding-right: $value;
+  }
+  .px-#{$name} {
+    padding-left: $value;
+    padding-right: $value;
+  }
+  .py-#{$name} {
+    padding-top: $value;
+    padding-bottom: $value;
+  }
+  .p-#{$name} {
+    padding: $value;
+  }
+
+  .mt-#{$name} {
+    margin-top: $value;
+  }
+  .mb-#{$name} {
+    margin-bottom: $value;
+  }
+  .ml-#{$name} {
+    margin-left: $value;
+  }
+  .mr-#{$name} {
+    margin-right: $value;
+  }
+  .mx-#{$name} {
+    margin-left: $value;
+    margin-right: $value;
+  }
+  .my-#{$name} {
+    margin-top: $value;
+    margin-bottom: $value;
+  }
+  .m-#{$name} {
+    margin: $value;
+  }
+}

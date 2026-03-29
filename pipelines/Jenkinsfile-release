@@ -1,0 +1,54 @@
+pipeline {
+  agent none
+
+  stages {
+    stage('Build') {
+      agent {
+        docker {
+          image 'node:22-alpine'
+        }
+      }
+
+      steps {
+
+        // Read artifact details from POM
+        script {
+          def pkg = readJSON file: 'package.json'
+          env.ARTIFACT_ID = pkg.name
+          env.VERSION = pkg.version
+          echo "App: ${env.ARTIFACT_ID}, Version: ${env.VERSION}"
+        }
+
+        // Compile
+        sh '''
+          npm install
+          npm run build
+        '''
+      }
+    }
+
+    stage('Push release image') {
+      agent any
+
+      environment {
+        DOCKER_CREDENTIALS_ID = 'dockerhub-token'
+        DOCKER_REPOSITORY = 'markosrial'
+      }
+
+      steps {
+
+        script {
+            def imageName = "${DOCKER_REPOSITORY}/${env.ARTIFACT_ID}"
+            def dockerImage = docker.build(imageName, '-f docker/Dockerfile .')
+
+            docker.withRegistry('https://registry.hub.docker.com', "${DOCKER_CREDENTIALS_ID}") {
+              dockerImage.push("${env.VERSION}")
+              dockerImage.push('latest')
+            }
+        }
+      }
+
+    }
+
+  }
+}

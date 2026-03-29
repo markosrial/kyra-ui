@@ -1,0 +1,9 @@
+{
+  "actions": {
+    "continue": "Continue",
+    "logout": "Logout"
+  },
+  "labels": {
+    "options": "Options"
+  }
+}

@@ -1,0 +1,15 @@
+.root {
+  padding: 80px 0;
+}
+
+.mobileImage {
+  @media (min-width: 48em) {
+    display: none !important;
+  }
+}
+
+.desktopImage {
+  @media (max-width: 47.99em) {
+    display: none !important;
+  }
+}

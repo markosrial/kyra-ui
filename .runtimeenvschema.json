@@ -1,0 +1,10 @@
+{
+  "type": "object",
+  "properties": {
+    "KYRA_UI_OIDC_AUTHORITY_URL": { "type": "string" },
+    "KYRA_UI_OIDC_CLIENT_ID": { "type": "string" },
+    "KYRA_CATALOG_SERVICE_URL": { "type": "string" }
+
+  },
+  "required": ["KYRA_UI_OIDC_AUTHORITY_URL", "KYRA_UI_OIDC_CLIENT_ID", "KYRA_CATALOG_SERVICE_URL"]
+}
