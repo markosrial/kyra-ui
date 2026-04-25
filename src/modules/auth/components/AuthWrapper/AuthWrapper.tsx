@@ -1,4 +1,5 @@
-import { removeServiceToken, setServiceToken } from '@/clients/common/clientToken.ts';
+import { initReauthenticationCallback } from '@/clients/common/AppFetch.ts';
+import { removeServiceToken, setServiceToken } from '@/clients/common/ClientToken.ts';
 import { useAuthI18N } from '@/i18n/hooks/useAuthI18N.ts';
 import SigningFeedback from '@/modules/auth/components/AuthFeedback/SigningFeedback.tsx';
 import { AuthAction } from '@/modules/auth/constants/AuthActionEnum.ts';
@@ -28,6 +29,7 @@ function AuthWrapper({ children }: AuthWrapperProps) {
     if (auth.isAuthenticated && auth.user) {
       const user: AuthUser = mapOidcUserToAuthUser(auth.user);
       setServiceToken(auth.user.access_token);
+      initReauthenticationCallback(() =>  auth.signoutSilent())
       setAuthUser(user);
     } else {
       removeServiceToken();

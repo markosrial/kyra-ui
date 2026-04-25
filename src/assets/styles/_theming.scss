@@ -10,6 +10,17 @@ $kyra-primary-700: '#b1905a';
 $kyra-primary-800: '#9b7d4a';
 $kyra-primary-900: '#8a6f3f';
 
+$kyra-wine-000: '#ffeeee';
+$kyra-wine-100: '#f4dbdb';
+$kyra-wine-200: '#e5b4b4';
+$kyra-wine-300: '#d78b8b';
+$kyra-wine-400: '#cb6868';
+$kyra-wine-500: '#c45251';
+$kyra-wine-600: '#c24746';
+$kyra-wine-700: '#ab3837';
+$kyra-wine-800: '#8f2d2d';
+$kyra-wine-900: '#872628';
+
 :root {
   --kyra-primary-000: #{$kyra-primary-000};
   --kyra-primary-100: #{$kyra-primary-100};
@@ -21,4 +32,15 @@ $kyra-primary-900: '#8a6f3f';
   --kyra-primary-700: #{$kyra-primary-700};
   --kyra-primary-800: #{$kyra-primary-800};
   --kyra-primary-900: #{$kyra-primary-900};
+
+  --kyra-wine-000: #{$kyra-wine-000};
+  --kyra-wine-100: #{$kyra-wine-100};
+  --kyra-wine-200: #{$kyra-wine-200};
+  --kyra-wine-300: #{$kyra-wine-300};
+  --kyra-wine-400: #{$kyra-wine-400};
+  --kyra-wine-500: #{$kyra-wine-500};
+  --kyra-wine-600: #{$kyra-wine-600};
+  --kyra-wine-700: #{$kyra-wine-700};
+  --kyra-wine-800: #{$kyra-wine-800};
+  --kyra-wine-900: #{$kyra-wine-900};
 }

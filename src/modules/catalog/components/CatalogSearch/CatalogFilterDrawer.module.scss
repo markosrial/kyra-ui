@@ -1,0 +1,15 @@
+.content {
+  display: flex !important;
+  flex-direction: column !important;
+}
+
+.body {
+  flex: 1;
+  display: flex;
+  height: 0;
+}
+
+.stack {
+  flex: 1;
+}
+
