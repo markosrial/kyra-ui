@@ -1,6 +1,6 @@
 import { catalogService } from '@/clients';
 import type { PluginRetrievalParams, RetrievalTaskDto } from '@/clients/catalog/BookRetrievalDtos';
-import type { AppException } from '@/clients/common/AppFetch';
+import type { AppException } from '@/clients/common/appFetch';
 import type { PageResultDto } from '@/clients/common/CommonDtos';
 import { GET_ACTIVE_RETRIEVAL_TASKS } from '@/modules/bookRetrieval/queries/QueryType.js';
 import { useMutation, type UseMutationOptions, useQueryClient } from '@tanstack/react-query';

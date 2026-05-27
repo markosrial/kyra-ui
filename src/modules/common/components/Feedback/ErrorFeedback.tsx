@@ -1,4 +1,4 @@
-import type { AppException } from '@/clients/common/AppFetch';
+import type { AppException } from '@/clients/common/appFetch';
 import { useCommonI18N } from '@/i18n/hooks/useCommonI18N';
 import { useSharedI18N } from '@/i18n/hooks/useSharedI18N';
 import ErrorContent from '@/modules/common/components/Error/ErrorContent';

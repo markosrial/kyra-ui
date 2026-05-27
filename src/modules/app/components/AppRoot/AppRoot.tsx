@@ -1,4 +1,4 @@
-import { initErrorCallback } from '@/clients/common/AppFetch';
+import { initErrorCallback } from '@/clients/common/appFetch';
 import AppLayout from '@/modules/app/components/AppLayout/AppLayout';
 import AuthWrapper from '@/modules/auth/components/AuthWrapper/AuthWrapper';
 import ErrorContent from '@/modules/common/components/Error/ErrorContent';
