@@ -17,7 +17,7 @@ import {
   kyraInterceptorResponseOnError,
   kyraInterceptorResponseOnFulfill,
   type KyraRequestConfig,
-} from '@/clients/common/AppFetch';
+} from '@/clients/common/appFetch';
 import type { PageResultDto } from '@/clients/common/CommonDtos';
 import axios, { type AxiosInstance } from 'axios';
 

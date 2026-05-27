@@ -1,5 +1,5 @@
-import { initReauthenticationCallback } from '@/clients/common/AppFetch';
-import { removeServiceToken, setServiceToken } from '@/clients/common/ClientToken';
+import { initReauthenticationCallback } from '@/clients/common/appFetch';
+import { removeServiceToken, setServiceToken } from '@/clients/common/clientToken';
 import { useAuthI18N } from '@/i18n/hooks/useAuthI18N';
 import SigningFeedback from '@/modules/auth/components/AuthFeedback/SigningFeedback';
 import { AuthAction } from '@/modules/auth/constants/AuthActionEnum';

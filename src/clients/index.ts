@@ -1,4 +1,4 @@
-import { initErrorCallback } from '@/clients/common/AppFetch';
+import { initErrorCallback } from '@/clients/common/appFetch';
 
 export * as catalogService from '@/clients/catalog/CatalogService';
 
