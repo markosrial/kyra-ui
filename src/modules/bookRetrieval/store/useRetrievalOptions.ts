@@ -1,4 +1,4 @@
-import type { RetrievalOptionsDto } from '@/clients/catalog/BookRetrievalDtos.ts';
+import type { RetrievalOptionsDto } from '@/clients/catalog/BookRetrievalDtos';
 import { create } from 'zustand';
 
 interface State extends RetrievalOptionsDto {

@@ -1,5 +1,5 @@
 import { catalogService } from '@/clients';
-import useCatalogOptions from '@/modules/catalog/store/useCatalogOptions.ts';
+import useCatalogOptions from '@/modules/catalog/store/useCatalogOptions';
 import { useEffect } from 'react';
 
 function useLoadCatalogOptionsEffect() {

@@ -1,5 +1,5 @@
-import { useCommonI18N } from '@/i18n/hooks/useCommonI18N.ts';
-import useAuthUser from '@/modules/auth/store/useAuthUser.ts';
+import { useCommonI18N } from '@/i18n/hooks/useCommonI18N';
+import useAuthUser from '@/modules/auth/store/useAuthUser';
 import { Avatar, Group, Menu, UnstyledButton } from '@mantine/core';
 import { IconChevronDown, IconLogout } from '@tabler/icons-react';
 import { useAuth } from 'react-oidc-context';

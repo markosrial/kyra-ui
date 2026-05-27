@@ -1,10 +1,10 @@
-import { useCatalogI18N } from '@/i18n/hooks/useCatalogI18N.ts';
+import { useCatalogI18N } from '@/i18n/hooks/useCatalogI18N';
 import classes from '@/modules/catalog/components/CatalogSearch/CatalogFilterDrawer.module.scss';
 import AuthorSearchMultiSelect from '@/modules/catalog/components/Inputs/AuthorSearchMultiSelect';
 import GenreMultiSelect from '@/modules/catalog/components/Inputs/GenreMultiSelect';
 import TropeMultiSelect from '@/modules/catalog/components/Inputs/TropeMultiSelect';
-import useCatalogFilters from '@/modules/catalog/store/useCatalogFilters.ts';
-import useCatalogSearch from '@/modules/catalog/store/useCatalogSearch.ts';
+import useCatalogFilters from '@/modules/catalog/store/useCatalogFilters';
+import useCatalogSearch from '@/modules/catalog/store/useCatalogSearch';
 import { Button, Drawer, Group, ScrollArea, Stack } from '@mantine/core';
 import { MonthPickerInput } from '@mantine/dates';
 import { IconClearAll, IconFilter } from '@tabler/icons-react';

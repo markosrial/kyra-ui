@@ -1,8 +1,8 @@
-import { useCatalogI18N } from '@/i18n/hooks/useCatalogI18N.ts';
-import { useCommonI18N } from '@/i18n/hooks/useCommonI18N.ts';
-import { SEARCH_CATALOG } from '@/modules/catalog/queries/QueryType.ts';
-import useCatalogFilters from '@/modules/catalog/store/useCatalogFilters.ts';
-import useCatalogSearch from '@/modules/catalog/store/useCatalogSearch.ts';
+import { useCatalogI18N } from '@/i18n/hooks/useCatalogI18N';
+import { useCommonI18N } from '@/i18n/hooks/useCommonI18N';
+import { SEARCH_CATALOG } from '@/modules/catalog/queries/QueryType';
+import useCatalogFilters from '@/modules/catalog/store/useCatalogFilters';
+import useCatalogSearch from '@/modules/catalog/store/useCatalogSearch';
 import { Button, Flex, TextInput } from '@mantine/core';
 import { IconSearch } from '@tabler/icons-react';
 import { useIsFetching } from '@tanstack/react-query';

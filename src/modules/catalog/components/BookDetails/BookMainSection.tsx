@@ -1,12 +1,12 @@
-import type { BookDto } from '@/clients/catalog/CatalogDtos.ts';
-import { UserRoles } from '@/clients/keycloak/RoleEnum.ts';
-import { useCatalogI18N } from '@/i18n/hooks/useCatalogI18N.ts';
-import { useCommonI18N } from '@/i18n/hooks/useCommonI18N.ts';
-import useUserHasRole from '@/modules/auth/hooks/useUserHasRole.ts';
-import AuthorList from '@/modules/catalog/components/AuthorList/AuthorList.tsx';
+import type { BookDto } from '@/clients/catalog/CatalogDtos';
+import { UserRoles } from '@/clients/keycloak/RoleEnum';
+import { useCatalogI18N } from '@/i18n/hooks/useCatalogI18N';
+import { useCommonI18N } from '@/i18n/hooks/useCommonI18N';
+import useUserHasRole from '@/modules/auth/hooks/useUserHasRole';
+import AuthorList from '@/modules/catalog/components/AuthorList/AuthorList';
 import classes from '@/modules/catalog/components/BookDetails/BookMainSection.module.scss';
-import UpdateBookModal from '@/modules/catalog/components/UpdateBook/UpdateBookModal.tsx';
-import DateFormat from '@/modules/common/components/Dates/DateFormat.tsx';
+import UpdateBookModal from '@/modules/catalog/components/UpdateBook/UpdateBookModal';
+import DateFormat from '@/modules/common/components/Dates/DateFormat';
 import {
   ActionIcon,
   Box,

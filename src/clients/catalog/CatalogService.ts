@@ -3,22 +3,22 @@ import type {
   PluginRetrievalParams,
   RetrievalOptionsDto,
   RetrievalTaskDto,
-} from '@/clients/catalog/BookRetrievalDtos.ts';
+} from '@/clients/catalog/BookRetrievalDtos';
 import type {
   BookDto,
   BookHitDto,
   BookInsertParamsDto,
   CatalogOptionsDto,
   CatalogSearchDto,
-} from '@/clients/catalog/CatalogDtos.ts';
+} from '@/clients/catalog/CatalogDtos';
 import {
   type FetchConfig,
   kyraInterceptorRequestOnFulfill,
   kyraInterceptorResponseOnError,
   kyraInterceptorResponseOnFulfill,
   type KyraRequestConfig,
-} from '@/clients/common/AppFetch.ts';
-import type { PageResultDto } from '@/clients/common/CommonDtos.ts';
+} from '@/clients/common/AppFetch';
+import type { PageResultDto } from '@/clients/common/CommonDtos';
 import axios, { type AxiosInstance } from 'axios';
 
 const BACKEND_URL = globalThis.runtimeEnv.KYRA_CATALOG_SERVICE_URL;

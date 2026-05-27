@@ -1,12 +1,12 @@
-import { useCatalogI18N } from '@/i18n/hooks/useCatalogI18N.ts';
-import BookResult from '@/modules/catalog/components/CatalogSearchResults/BookResult.tsx';
+import search from '@/assets/images/bookshop-pana.svg';
+import empty from '@/assets/images/empty-brot.svg';
+import { useCatalogI18N } from '@/i18n/hooks/useCatalogI18N';
+import BookResult from '@/modules/catalog/components/CatalogSearchResults/BookResult';
 import CatalogPagination
   from '@/modules/catalog/components/CatalogSearchResults/CatalogPagination.js';
-import { useCatalogSearchQuery } from '@/modules/catalog/queries/useCatalogSearchQuery.ts';
-import NoDataFeedback from '@/modules/common/components/Feedback/NoDataFeedback.tsx';
+import { useCatalogSearchQuery } from '@/modules/catalog/queries/useCatalogSearchQuery';
+import NoDataFeedback from '@/modules/common/components/Feedback/NoDataFeedback';
 import BaseLayout from '@/modules/common/components/Layouts/BaseLayout';
-import empty from '@/assets/images/empty-brot.svg';
-import search from '@/assets/images/bookshop-pana.svg';
 import { Container, Grid, Image, ScrollArea } from '@mantine/core';
 
 const CatalogSearchResults = () => {

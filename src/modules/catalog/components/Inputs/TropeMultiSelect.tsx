@@ -1,4 +1,4 @@
-import useTropesOptions from '@/modules/catalog/hooks/useTropesOptions.ts';
+import useTropesOptions from '@/modules/catalog/hooks/useTropesOptions';
 import { MultiSelect, type MultiSelectProps } from '@mantine/core';
 
 function TropeMultiSelect(props: MultiSelectProps) {

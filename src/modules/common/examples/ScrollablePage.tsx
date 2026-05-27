@@ -1,4 +1,4 @@
-import BaseLayout from '@/modules/common/components/Layouts/BaseLayout.tsx';
+import BaseLayout from '@/modules/common/components/Layouts/BaseLayout';
 import { ScrollArea } from '@mantine/core';
 
 function ScrollablePage() {

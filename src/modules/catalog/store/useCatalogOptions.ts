@@ -1,4 +1,4 @@
-import type { CatalogOptionsDto } from '@/clients/catalog/CatalogDtos.ts';
+import type { CatalogOptionsDto } from '@/clients/catalog/CatalogDtos';
 import { create } from 'zustand';
 
 interface State extends CatalogOptionsDto {

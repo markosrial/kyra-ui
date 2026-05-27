@@ -1,5 +1,5 @@
-import type { PluginRetrievalParams } from '@/clients/catalog/BookRetrievalDtos.ts';
-import { PluginSources } from '@/modules/bookRetrieval/constants/PluginSource.ts';
+import type { PluginRetrievalParams } from '@/clients/catalog/BookRetrievalDtos';
+import { PluginSources } from '@/modules/bookRetrieval/constants/PluginSource';
 import { useForm } from '@mantine/form';
 import { Button, Group, Stack, TextInput } from '@mantine/core';
 import HardcoverQueryTypeSelect from '@/modules/bookRetrieval/components/Inputs/HardcoverQueryTypeSelect';

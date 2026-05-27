@@ -1,5 +1,5 @@
 import { catalogService } from '@/clients';
-import type { BookDraftDto } from '@/clients/catalog/BookRetrievalDtos.ts';
+import type { BookDraftDto } from '@/clients/catalog/BookRetrievalDtos';
 import { SEARCH_EXTERNAL_BOOK_DETAILS } from '@/modules/bookRetrieval/queries/QueryType';
 import { useQuery, type UseQueryOptions } from '@tanstack/react-query';
 

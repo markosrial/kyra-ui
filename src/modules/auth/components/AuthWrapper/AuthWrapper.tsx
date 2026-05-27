@@ -1,10 +1,10 @@
-import { initReauthenticationCallback } from '@/clients/common/AppFetch.ts';
-import { removeServiceToken, setServiceToken } from '@/clients/common/ClientToken.ts';
-import { useAuthI18N } from '@/i18n/hooks/useAuthI18N.ts';
-import SigningFeedback from '@/modules/auth/components/AuthFeedback/SigningFeedback.tsx';
-import { AuthAction } from '@/modules/auth/constants/AuthActionEnum.ts';
-import { mapOidcUserToAuthUser } from '@/modules/auth/mapper.ts';
-import useAuthUser, { type AuthUser } from '@/modules/auth/store/useAuthUser.ts';
+import { initReauthenticationCallback } from '@/clients/common/AppFetch';
+import { removeServiceToken, setServiceToken } from '@/clients/common/ClientToken';
+import { useAuthI18N } from '@/i18n/hooks/useAuthI18N';
+import SigningFeedback from '@/modules/auth/components/AuthFeedback/SigningFeedback';
+import { AuthAction } from '@/modules/auth/constants/AuthActionEnum';
+import { mapOidcUserToAuthUser } from '@/modules/auth/mapper';
+import useAuthUser, { type AuthUser } from '@/modules/auth/store/useAuthUser';
 import { Button } from '@mantine/core';
 import * as React from 'react';
 import { useEffect } from 'react';

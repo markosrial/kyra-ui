@@ -1,4 +1,4 @@
-import { getServiceToken } from '@/clients/common/ClientToken.ts';
+import { getServiceToken } from '@/clients/common/ClientToken';
 import type { AxiosError, AxiosResponse, InternalAxiosRequestConfig } from 'axios';
 
 /** Types **/

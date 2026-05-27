@@ -1,4 +1,4 @@
-import type { AppException, FieldError } from '@/clients/common/AppFetch.ts';
+import type { AppException, FieldError } from '@/clients/common/AppFetch';
 import { Stack } from '@mantine/core';
 import { useMemo } from 'react';
 

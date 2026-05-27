@@ -1,6 +1,6 @@
-import useCatalogOptions from '@/modules/catalog/store/useCatalogOptions.ts';
-import useMemoEnumOptions from '@/modules/common/hooks/useMemoEnumOptions.ts';
-import type { SelectOption } from '@/modules/common/types/SelectOption.ts';
+import useCatalogOptions from '@/modules/catalog/store/useCatalogOptions';
+import useMemoEnumOptions from '@/modules/common/hooks/useMemoEnumOptions';
+import type { SelectOption } from '@/modules/common/types/SelectOption';
 
 function useGenresOptions(): SelectOption[] {
 

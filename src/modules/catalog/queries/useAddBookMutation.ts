@@ -1,6 +1,6 @@
 import { catalogService } from '@/clients';
-import type { BookDto, BookInsertParamsDto } from '@/clients/catalog/CatalogDtos.ts';
-import type { AppException } from '@/clients/common/AppFetch.ts';
+import type { BookDto, BookInsertParamsDto } from '@/clients/catalog/CatalogDtos';
+import type { AppException } from '@/clients/common/AppFetch';
 import { useMutation, type UseMutationOptions } from '@tanstack/react-query';
 
 export const useAddBookMutation =

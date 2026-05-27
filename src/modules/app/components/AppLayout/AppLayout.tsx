@@ -1,12 +1,12 @@
-import AppHeader from '@/modules/app/components/AppHeader/AppHeader.tsx';
-import SidebarRoutes from '@/modules/app/components/SidebarRoutes/SidebarRoutes.tsx';
+import AppHeader from '@/modules/app/components/AppHeader/AppHeader';
+import SidebarRoutes from '@/modules/app/components/SidebarRoutes/SidebarRoutes';
 import RetrievalTasksHistoryPage
-  from '@/modules/bookRetrieval/pages/RetrievalTaskHistoryPage/RetrievalTasksHistoryPage.tsx';
+  from '@/modules/bookRetrieval/pages/RetrievalTaskHistoryPage/RetrievalTasksHistoryPage';
 import RetrievalTasksPage
-  from '@/modules/bookRetrieval/pages/RetrievalTasksPage/RetrievalTasksPage.tsx';
-import BookDetailsPage from '@/modules/catalog/pages/BookDetailsPage/BookDetailsPage.tsx';
-import CatalogPage from '@/modules/catalog/pages/CatalogPage/CatalogPage.tsx';
-import NotFoundPage from '@/modules/common/pages/NotFoundPage/NotFoundPage.tsx';
+  from '@/modules/bookRetrieval/pages/RetrievalTasksPage/RetrievalTasksPage';
+import BookDetailsPage from '@/modules/catalog/pages/BookDetailsPage/BookDetailsPage';
+import CatalogPage from '@/modules/catalog/pages/CatalogPage/CatalogPage';
+import NotFoundPage from '@/modules/common/pages/NotFoundPage/NotFoundPage';
 import { AppShell, AppShellHeader, AppShellMain, AppShellNavbar, ScrollArea } from '@mantine/core';
 import { useDisclosure } from '@mantine/hooks';
 import { Navigate, Route, Routes } from 'react-router';

@@ -1,6 +1,6 @@
-import { useAppI18N } from '@/i18n/hooks/useAppI18N.ts';
-import Routes from '@/modules/app/constants/Routes.ts';
-import AuthUserMenu from '@/modules/auth/components/AuthUserMenu/AuthUserMenu.tsx';
+import { useAppI18N } from '@/i18n/hooks/useAppI18N';
+import Routes from '@/modules/app/constants/Routes';
+import AuthUserMenu from '@/modules/auth/components/AuthUserMenu/AuthUserMenu';
 import kyraLogo from '@assets/logo/kyra-logo.svg';
 import {
   Burger,

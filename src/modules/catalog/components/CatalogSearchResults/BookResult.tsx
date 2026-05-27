@@ -1,7 +1,7 @@
-import type { BookDto, BookHitDto } from '@/clients/catalog/CatalogDtos.ts';
-import { useCatalogI18N } from '@/i18n/hooks/useCatalogI18N.ts';
-import AuthorBadgeList from '@/modules/catalog/components/AuthorBadgeList/AuthorBadgeList.tsx';
-import DateFormat from '@/modules/common/components/Dates/DateFormat.tsx';
+import type { BookDto, BookHitDto } from '@/clients/catalog/CatalogDtos';
+import { useCatalogI18N } from '@/i18n/hooks/useCatalogI18N';
+import AuthorBadgeList from '@/modules/catalog/components/AuthorBadgeList/AuthorBadgeList';
+import DateFormat from '@/modules/common/components/Dates/DateFormat';
 import HighlightText from '@/modules/common/components/Feedback/HighlightText';
 import { Box, Flex, Group, Image, Paper, Stack, Text } from '@mantine/core';
 import { useNavigate } from 'react-router';

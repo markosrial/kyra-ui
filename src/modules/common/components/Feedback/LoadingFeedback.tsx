@@ -1,4 +1,4 @@
-import { useSharedI18N } from '@/i18n/hooks/useSharedI18N.ts';
+import { useSharedI18N } from '@/i18n/hooks/useSharedI18N';
 import { Container, Loader, Stack, Text } from '@mantine/core';
 
 import classes from './LoadingFeedback.module.scss';

@@ -1,11 +1,11 @@
-import { ActionIcon, Button, Group } from '@mantine/core';
-import { IconRefresh } from '@tabler/icons-react';
-import React, { useCallback, useMemo } from 'react';
-import { useIsFetching, useQuery, useQueryClient } from '@tanstack/react-query';
 import {
   GET_ACTIVE_RETRIEVAL_TASKS,
   GET_RECENT_FINISHED_RETRIEVAL_TASKS,
 } from '@/modules/bookRetrieval/queries/QueryType';
+import { Button } from '@mantine/core';
+import { IconRefresh } from '@tabler/icons-react';
+import { useIsFetching, useQueryClient } from '@tanstack/react-query';
+import { useCallback, useMemo } from 'react';
 
 const RefreshTasksButton = () => {
 
@@ -19,14 +19,17 @@ const RefreshTasksButton = () => {
   }, [fetchingActive, fetchingActive]);
 
   const handleRefetch = useCallback(() => {
-    queryClient.invalidateQueries([
-      GET_ACTIVE_RETRIEVAL_TASKS,
-      GET_RECENT_FINISHED_RETRIEVAL_TASKS,
-    ]);
+    void queryClient.invalidateQueries({
+      queryKey: [GET_ACTIVE_RETRIEVAL_TASKS],
+    });
+    void queryClient.invalidateQueries({
+      queryKey: [GET_RECENT_FINISHED_RETRIEVAL_TASKS],
+    });
   }, [queryClient]);
 
   return (
-    <Button variant="transparent" leftSection={<IconRefresh size={16} />} loading={isFetching} disabled={isFetching} onClick={handleRefetch}>
+    <Button variant="transparent" leftSection={<IconRefresh size={16} />} loading={isFetching}
+            disabled={isFetching} onClick={handleRefetch}>
       Refresh
     </Button>
   );

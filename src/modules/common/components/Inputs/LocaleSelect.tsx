@@ -1,4 +1,4 @@
-import useLocaleOptions from '@/modules/common/hooks/useLocaleOptions.ts';
+import useLocaleOptions from '@/modules/common/hooks/useLocaleOptions';
 import { Select } from '@mantine/core';
 
 function LocaleSelect({ ...props }) {
