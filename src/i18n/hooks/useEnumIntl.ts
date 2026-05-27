@@ -1,4 +1,4 @@
-import { useCommonI18N } from '@/i18n/hooks/useCommonI18N.ts';
+import { useCommonI18N } from '@/i18n/hooks/useCommonI18N';
 import { useCallback } from 'react';
 
 export function useEnumIntl() {

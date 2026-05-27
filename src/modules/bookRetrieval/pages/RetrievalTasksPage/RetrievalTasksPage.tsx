@@ -1,14 +1,14 @@
-import { UserRoles } from '@/clients/keycloak/RoleEnum.ts';
-import useUserHasRole from '@/modules/auth/hooks/useUserHasRole.ts';
+import { UserRoles } from '@/clients/keycloak/RoleEnum';
+import useUserHasRole from '@/modules/auth/hooks/useUserHasRole';
 import NewRetrievalTaskWrapper
-  from '@/modules/bookRetrieval/components/NewRetrivalTask/NewRetrievalTaskWrapper.tsx';
-import ActiveTasksView from '@/modules/bookRetrieval/components/TaskView/ActiveTasksView.tsx';
+  from '@/modules/bookRetrieval/components/NewRetrivalTask/NewRetrievalTaskWrapper';
+import ActiveTasksView from '@/modules/bookRetrieval/components/TaskView/ActiveTasksView';
 import RecentFinishedTasksView
-  from '@/modules/bookRetrieval/components/TaskView/RecentFinishedTasksView.tsx';
+  from '@/modules/bookRetrieval/components/TaskView/RecentFinishedTasksView';
 import useLoadRetrievalOptionsEffect
-  from '@/modules/bookRetrieval/hooks/useLoadRetrievalOptionsEffect.ts';
-import useLoadCatalogOptionsEffect from '@/modules/catalog/hooks/useLoadCatalogOptionsEffect.ts';
-import BaseLayout from '@/modules/common/components/Layouts/BaseLayout.tsx';
+  from '@/modules/bookRetrieval/hooks/useLoadRetrievalOptionsEffect';
+import useLoadCatalogOptionsEffect from '@/modules/catalog/hooks/useLoadCatalogOptionsEffect';
+import BaseLayout from '@/modules/common/components/Layouts/BaseLayout';
 import {
   Button,
   ButtonGroup,

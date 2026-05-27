@@ -1,5 +1,5 @@
 import useHardcoverQueryTypeOptions
-  from '@/modules/bookRetrieval/hooks/useHardcoverQueryTypeOptions.ts';
+  from '@/modules/bookRetrieval/hooks/useHardcoverQueryTypeOptions';
 import { Select, type SelectProps } from '@mantine/core';
 
 const HardcoverQueryTypeSelect = (props: SelectProps) => {

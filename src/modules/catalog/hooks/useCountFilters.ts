@@ -1,4 +1,4 @@
-import useCatalogFilters from '@/modules/catalog/store/useCatalogFilters.ts';
+import useCatalogFilters from '@/modules/catalog/store/useCatalogFilters';
 import { useMemo } from 'react';
 
 function useCountFilters(): number {

@@ -1,5 +1,5 @@
 import { catalogService } from '@/clients';
-import type { AppException } from '@/clients/common/AppFetch.ts';
+import type { AppException } from '@/clients/common/AppFetch';
 import { SEARCH_BOOK_DRAFTS } from '@/modules/bookRetrieval/queries/QueryType';
 import { useMutation, type UseMutationOptions, useQueryClient } from '@tanstack/react-query';
 

@@ -1,16 +1,15 @@
-import { UserRoles } from '@/clients/keycloak/RoleEnum.ts';
-import { useCatalogI18N } from '@/i18n/hooks/useCatalogI18N.ts';
-import { useCommonI18N } from '@/i18n/hooks/useCommonI18N.ts';
-import useUserHasRole from '@/modules/auth/hooks/useUserHasRole.ts';
-import AddBookModal from '@/modules/catalog/components/AddBook/AddBookModal.tsx';
-import CatalogFilterDrawer
-  from '@/modules/catalog/components/CatalogSearch/CatalogFilterDrawer.tsx';
-import CatalogSearchBar from '@/modules/catalog/components/CatalogSearch/CatalogSearchBar.tsx';
+import { UserRoles } from '@/clients/keycloak/RoleEnum';
+import { useCatalogI18N } from '@/i18n/hooks/useCatalogI18N';
+import { useCommonI18N } from '@/i18n/hooks/useCommonI18N';
+import useUserHasRole from '@/modules/auth/hooks/useUserHasRole';
+import AddBookModal from '@/modules/catalog/components/AddBook/AddBookModal';
+import CatalogFilterDrawer from '@/modules/catalog/components/CatalogSearch/CatalogFilterDrawer';
+import CatalogSearchBar from '@/modules/catalog/components/CatalogSearch/CatalogSearchBar';
 import CatalogSearchResults
-  from '@/modules/catalog/components/CatalogSearchResults/CatalogSearchResults.tsx';
-import useCountFilters from '@/modules/catalog/hooks/useCountFilters.ts';
-import useLoadCatalogOptionsEffect from '@/modules/catalog/hooks/useLoadCatalogOptionsEffect.ts';
-import BaseLayout from '@/modules/common/components/Layouts/BaseLayout.tsx';
+  from '@/modules/catalog/components/CatalogSearchResults/CatalogSearchResults';
+import useCountFilters from '@/modules/catalog/hooks/useCountFilters';
+import useLoadCatalogOptionsEffect from '@/modules/catalog/hooks/useLoadCatalogOptionsEffect';
+import BaseLayout from '@/modules/common/components/Layouts/BaseLayout';
 import { Button, Container, Drawer, Group, Stack, Text, Title } from '@mantine/core';
 import { useDisclosure } from '@mantine/hooks';
 import { IconFilter, IconPlus } from '@tabler/icons-react';

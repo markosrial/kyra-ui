@@ -2,7 +2,7 @@ import { initErrorCallback } from '@/clients/common/AppFetch';
 import AppLayout from '@/modules/app/components/AppLayout/AppLayout';
 import AuthWrapper from '@/modules/auth/components/AuthWrapper/AuthWrapper';
 import ErrorContent from '@/modules/common/components/Error/ErrorContent';
-import { Theme } from '@/modules/theming/Theme.ts';
+import { Theme } from '@/modules/theming/Theme';
 import { MantineProvider } from '@mantine/core';
 import { notifications, Notifications } from '@mantine/notifications';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';

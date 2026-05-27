@@ -1,5 +1,5 @@
 import image from '@/assets/images/error-404-pana.svg';
-import { useSharedI18N } from '@/i18n/hooks/useSharedI18N.ts';
+import { useSharedI18N } from '@/i18n/hooks/useSharedI18N';
 import { Button, Container, Image, SimpleGrid, Text, Title } from '@mantine/core';
 import { useNavigate } from 'react-router';
 import classes from './NotFoundPage.module.scss';

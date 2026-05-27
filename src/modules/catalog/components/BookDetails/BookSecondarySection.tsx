@@ -1,6 +1,6 @@
-import type { BookDto } from '@/clients/catalog/CatalogDtos.ts';
-import { useCatalogI18N } from '@/i18n/hooks/useCatalogI18N.ts';
-import { useEnumIntl } from '@/i18n/hooks/useEnumIntl.ts';
+import type { BookDto } from '@/clients/catalog/CatalogDtos';
+import { useCatalogI18N } from '@/i18n/hooks/useCatalogI18N';
+import { useEnumIntl } from '@/i18n/hooks/useEnumIntl';
 import { Badge, Card, Grid, Group, Stack, Text } from '@mantine/core';
 
 type BookExtraDetailsProps = {

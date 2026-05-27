@@ -1,7 +1,7 @@
 import { catalogService } from '@/clients';
-import { SEARCH_CATALOG } from '@/modules/catalog/queries/QueryType.ts';
-import useCatalogSearch from '@/modules/catalog/store/useCatalogSearch.ts';
-import { parseDate } from '@/modules/common/utils/DateUtils.ts';
+import { SEARCH_CATALOG } from '@/modules/catalog/queries/QueryType';
+import useCatalogSearch from '@/modules/catalog/store/useCatalogSearch';
+import { parseDate } from '@/modules/common/utils/DateUtils';
 import { keepPreviousData, useQuery } from '@tanstack/react-query';
 
 export function useCatalogSearchQuery() {

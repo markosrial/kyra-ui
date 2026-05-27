@@ -1,7 +1,7 @@
-import type { RetrievalTaskDto } from '@/clients/catalog/BookRetrievalDtos.ts';
-import { getTaskStatus } from '@/modules/bookRetrieval/constants/TaskStatus.ts';
+import type { RetrievalTaskDto } from '@/clients/catalog/BookRetrievalDtos';
+import { getTaskStatus } from '@/modules/bookRetrieval/constants/TaskStatus';
 import { useCancelTaskMutation } from '@/modules/bookRetrieval/queries/useCancelTaskMutation';
-import DateFormat from '@/modules/common/components/Dates/DateFormat.tsx';
+import DateFormat from '@/modules/common/components/Dates/DateFormat';
 import { ActionIcon, Badge, ButtonGroup, Group, Stack, Table, Tooltip } from '@mantine/core';
 // import { isPendingStatus } from '@/modules/bookRetrieval/constants/RetrievalTaskStatus';
 import { IconPlayerStopFilled } from '@tabler/icons-react';

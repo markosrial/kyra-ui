@@ -1,7 +1,7 @@
 import { catalogService } from '@/clients';
-import type { RetrievalTaskDto } from '@/clients/catalog/BookRetrievalDtos.ts';
-import type { AppException } from '@/clients/common/AppFetch.ts';
-import type { PageResultDto } from '@/clients/common/CommonDtos.ts';
+import type { RetrievalTaskDto } from '@/clients/catalog/BookRetrievalDtos';
+import type { AppException } from '@/clients/common/AppFetch';
+import type { PageResultDto } from '@/clients/common/CommonDtos';
 import { GET_RECENT_FINISHED_RETRIEVAL_TASKS } from '@/modules/bookRetrieval/queries/QueryType.js';
 import { useQuery, type UseQueryOptions } from '@tanstack/react-query';
 

@@ -1,6 +1,6 @@
-import type { AppException } from '@/clients/common/AppFetch.ts';
-import { useCommonI18N } from '@/i18n/hooks/useCommonI18N.ts';
-import { useSharedI18N } from '@/i18n/hooks/useSharedI18N.ts';
+import type { AppException } from '@/clients/common/AppFetch';
+import { useCommonI18N } from '@/i18n/hooks/useCommonI18N';
+import { useSharedI18N } from '@/i18n/hooks/useSharedI18N';
 import ErrorContent from '@/modules/common/components/Error/ErrorContent';
 import { Button, Container, Group, type MantineColor, Stack, Text } from '@mantine/core';
 import { IconAlertSquareRounded } from '@tabler/icons-react';

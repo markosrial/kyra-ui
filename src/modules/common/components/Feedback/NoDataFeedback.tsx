@@ -1,5 +1,5 @@
-import { useCommonI18N } from '@/i18n/hooks/useCommonI18N.ts';
-import { useSharedI18N } from '@/i18n/hooks/useSharedI18N.ts';
+import { useCommonI18N } from '@/i18n/hooks/useCommonI18N';
+import { useSharedI18N } from '@/i18n/hooks/useSharedI18N';
 import { Button, Container, Group, Stack, Text } from '@mantine/core';
 import { IconInfoSquareRounded } from '@tabler/icons-react';
 import { type ReactNode, useMemo } from 'react';

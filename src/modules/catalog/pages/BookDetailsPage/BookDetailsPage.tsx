@@ -1,12 +1,12 @@
 import noData from '@/assets/images/no-data-cuate.svg';
-import { useCatalogI18N } from '@/i18n/hooks/useCatalogI18N.ts';
-import BookMainSection from '@/modules/catalog/components/BookDetails/BookMainSection.tsx';
-import BookSecondarySection from '@/modules/catalog/components/BookDetails/BookSecondarySection.tsx';
+import { useCatalogI18N } from '@/i18n/hooks/useCatalogI18N';
+import BookMainSection from '@/modules/catalog/components/BookDetails/BookMainSection';
+import BookSecondarySection from '@/modules/catalog/components/BookDetails/BookSecondarySection';
 import useLoadCatalogOptionsEffect from '@/modules/catalog/hooks/useLoadCatalogOptionsEffect';
 import { useBookDetailsQuery } from '@/modules/catalog/queries/useBookDetailsQuery';
 import BackButton from '@/modules/common/components/Buttons/BackButton';
 import ErrorFeedback from '@/modules/common/components/Feedback/ErrorFeedback';
-import BaseLayout from '@/modules/common/components/Layouts/BaseLayout.tsx';
+import BaseLayout from '@/modules/common/components/Layouts/BaseLayout';
 import {
   Anchor,
   Box,

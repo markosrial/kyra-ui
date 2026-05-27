@@ -1,6 +1,6 @@
 import { catalogService } from '@/clients';
-import type { BookDraftDto } from '@/clients/catalog/BookRetrievalDtos.ts';
-import type { PageResultDto } from '@/clients/common/CommonDtos.ts';
+import type { BookDraftDto } from '@/clients/catalog/BookRetrievalDtos';
+import type { PageResultDto } from '@/clients/common/CommonDtos';
 import { SEARCH_BOOK_DRAFTS } from '@/modules/bookRetrieval/queries/QueryType';
 import { useQuery, type UseQueryOptions } from '@tanstack/react-query';
 

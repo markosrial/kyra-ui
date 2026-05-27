@@ -1,6 +1,6 @@
-import useRetrievalOptions from '@/modules/bookRetrieval/store/useRetrievalOptions.ts';
-import useMemoEnumOptions from '@/modules/common/hooks/useMemoEnumOptions.ts';
-import type { SelectOption } from '@/modules/common/types/SelectOption.ts';
+import useRetrievalOptions from '@/modules/bookRetrieval/store/useRetrievalOptions';
+import useMemoEnumOptions from '@/modules/common/hooks/useMemoEnumOptions';
+import type { SelectOption } from '@/modules/common/types/SelectOption';
 
 function useHardcoverQueryTypeOptions(): SelectOption[] {
 

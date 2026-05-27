@@ -1,4 +1,4 @@
-import type { PageRequest } from '@/clients/common/CommonDtos.ts';
+import type { PageRequest } from '@/clients/common/CommonDtos';
 
 export interface CatalogOptionsDto {
   genres: string[]

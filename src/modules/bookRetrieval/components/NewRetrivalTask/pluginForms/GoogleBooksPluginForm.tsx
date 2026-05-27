@@ -1,8 +1,8 @@
-import type { PluginRetrievalParams } from '@/clients/catalog/BookRetrievalDtos.ts';
-import { PluginSources } from '@/modules/bookRetrieval/constants/PluginSource.ts';
+import type { PluginRetrievalParams } from '@/clients/catalog/BookRetrievalDtos';
+import { PluginSources } from '@/modules/bookRetrieval/constants/PluginSource';
 import GenreMultiSelect from '@/modules/catalog/components/Inputs/GenreMultiSelect';
-import LocaleSelect from '@/modules/common/components/Inputs/LocaleSelect.tsx';
-import type { Locale } from '@/modules/common/constants/Locale.ts';
+import LocaleSelect from '@/modules/common/components/Inputs/LocaleSelect';
+import type { Locale } from '@/modules/common/constants/Locale';
 import { Button, Group, Stack, Text, TextInput } from '@mantine/core';
 import { formRootRule, useForm } from '@mantine/form';
 

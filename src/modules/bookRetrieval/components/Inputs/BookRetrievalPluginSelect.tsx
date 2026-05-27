@@ -1,4 +1,4 @@
-import usePluginOptions from '@/modules/bookRetrieval/hooks/usePluginOptions.ts';
+import usePluginOptions from '@/modules/bookRetrieval/hooks/usePluginOptions';
 import type { SelectProps } from '@mantine/core';
 import { Select } from '@mantine/core';
 

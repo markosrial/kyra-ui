@@ -1,9 +1,9 @@
 import BookRetrievalPluginSelect
-  from '@/modules/bookRetrieval/components/Inputs/BookRetrievalPluginSelect.tsx';
+  from '@/modules/bookRetrieval/components/Inputs/BookRetrievalPluginSelect';
 import GoogleBooksPluginForm
-  from '@/modules/bookRetrieval/components/NewRetrivalTask/pluginForms/GoogleBooksPluginForm.tsx';
+  from '@/modules/bookRetrieval/components/NewRetrivalTask/pluginForms/GoogleBooksPluginForm';
 import HardcoverPluginForm
-  from '@/modules/bookRetrieval/components/NewRetrivalTask/pluginForms/HarcoverPluginForm.tsx';
+  from '@/modules/bookRetrieval/components/NewRetrivalTask/pluginForms/HarcoverPluginForm';
 import { type PluginSource, PluginSources } from '@/modules/bookRetrieval/constants/PluginSource';
 import { useExecuteTaskMutation } from '@/modules/bookRetrieval/queries/useExecuteTaskMutation';
 import NoDataFeedback from '@/modules/common/components/Feedback/NoDataFeedback';

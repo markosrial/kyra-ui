@@ -1,4 +1,4 @@
-import { formattedDate } from '@/modules/common/utils/DateUtils.ts';
+import { formattedDate } from '@/modules/common/utils/DateUtils';
 import { useMemo } from 'react';
 import { useTranslation } from 'react-i18next';
 

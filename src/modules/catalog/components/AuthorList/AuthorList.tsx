@@ -1,4 +1,4 @@
-import { useCommonI18N } from '@/i18n/hooks/useCommonI18N.ts';
+import { useCommonI18N } from '@/i18n/hooks/useCommonI18N';
 import { Text, type TextProps, Tooltip } from '@mantine/core';
 import { useMemo } from 'react';
 

@@ -1,4 +1,4 @@
-import useGenresOptions from '@/modules/catalog/hooks/useGenresOptions.ts';
+import useGenresOptions from '@/modules/catalog/hooks/useGenresOptions';
 import { MultiSelect, type MultiSelectProps } from '@mantine/core';
 
 function GenreMultiSelect(props: MultiSelectProps){

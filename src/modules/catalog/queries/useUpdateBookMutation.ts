@@ -1,6 +1,6 @@
 import { catalogService } from '@/clients';
-import type { BookDto, BookInsertParamsDto } from '@/clients/catalog/CatalogDtos.ts';
-import type { AppException } from '@/clients/common/AppFetch.ts';
+import type { BookDto, BookInsertParamsDto } from '@/clients/catalog/CatalogDtos';
+import type { AppException } from '@/clients/common/AppFetch';
 import { GET_BOOK_DETAILS, UPDATE_BOOK_DETAILS } from '@/modules/catalog/queries/QueryType';
 import { useMutation, type UseMutationOptions, useQueryClient } from '@tanstack/react-query';
 

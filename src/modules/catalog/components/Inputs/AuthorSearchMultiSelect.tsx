@@ -1,5 +1,5 @@
 import { catalogService } from '@/clients';
-import { useCatalogI18N } from '@/i18n/hooks/useCatalogI18N.ts';
+import { useCatalogI18N } from '@/i18n/hooks/useCatalogI18N';
 import { Loader, MultiSelect, type MultiSelectProps } from '@mantine/core';
 import { useDebouncedCallback } from '@mantine/hooks';
 import { useState } from 'react';

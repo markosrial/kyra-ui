@@ -1,5 +1,5 @@
-import { useAppI18N } from '@/i18n/hooks/useAppI18N.ts';
-import useVisibleRoutes from '@/modules/app/hooks/useVisibleRoutes.ts';
+import { useAppI18N } from '@/i18n/hooks/useAppI18N';
+import useVisibleRoutes from '@/modules/app/hooks/useVisibleRoutes';
 import { NavLink } from '@mantine/core';
 import { useNavigate } from 'react-router';
 

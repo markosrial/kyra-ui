@@ -1,6 +1,6 @@
-import { Locales } from '@/modules/common/constants/Locale.ts';
-import useMemoEnumOptions from '@/modules/common/hooks/useMemoEnumOptions.ts';
-import type { SelectOption } from '@/modules/common/types/SelectOption.ts';
+import { Locales } from '@/modules/common/constants/Locale';
+import useMemoEnumOptions from '@/modules/common/hooks/useMemoEnumOptions';
+import type { SelectOption } from '@/modules/common/types/SelectOption';
 import { useMemo } from 'react';
 
 function useLocaleOptions(): SelectOption[] {

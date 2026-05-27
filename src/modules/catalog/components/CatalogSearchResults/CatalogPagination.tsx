@@ -1,5 +1,5 @@
-import { useCatalogSearchQuery } from '@/modules/catalog/queries/useCatalogSearchQuery.ts';
-import useCatalogSearch from '@/modules/catalog/store/useCatalogSearch.ts';
+import { useCatalogSearchQuery } from '@/modules/catalog/queries/useCatalogSearchQuery';
+import useCatalogSearch from '@/modules/catalog/store/useCatalogSearch';
 import { Group, Pagination } from '@mantine/core';
 
 const CatalogPagination = () => {

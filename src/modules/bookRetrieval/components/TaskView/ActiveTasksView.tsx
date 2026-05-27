@@ -1,5 +1,5 @@
-import type { RetrievalTaskDto } from '@/clients/catalog/BookRetrievalDtos.ts';
-import type { PageResultDto } from '@/clients/common/CommonDtos.ts';
+import type { RetrievalTaskDto } from '@/clients/catalog/BookRetrievalDtos';
+import type { PageResultDto } from '@/clients/common/CommonDtos';
 import TasksList from '@/modules/bookRetrieval/components/TaskView/TasksList';
 import { useGetActiveTasks } from '@/modules/bookRetrieval/queries/useGetActiveTasks';
 import ErrorFeedback from '@/modules/common/components/Feedback/ErrorFeedback';

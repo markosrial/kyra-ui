@@ -1,4 +1,4 @@
-import { Service } from '@/clients/keycloak/ServiceEnum.ts';
+import { Service } from '@/clients/keycloak/ServiceEnum';
 
 const delimiter = '##';
 

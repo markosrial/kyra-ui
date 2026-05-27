@@ -1,4 +1,4 @@
-import AppRoot from '@/modules/app/components/AppRoot/AppRoot.tsx';
+import AppRoot from '@/modules/app/components/AppRoot/AppRoot';
 import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 import { AuthProvider, type AuthProviderProps } from 'react-oidc-context';

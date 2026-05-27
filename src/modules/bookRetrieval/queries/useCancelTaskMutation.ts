@@ -1,5 +1,5 @@
 import { catalogService } from '@/clients';
-import type { RetrievalTaskDto } from '@/clients/catalog/BookRetrievalDtos.ts';
+import type { RetrievalTaskDto } from '@/clients/catalog/BookRetrievalDtos';
 import type { FetchConfig } from '@/clients/common/AppFetch';
 import {
   CANCEL_RETRIEVAL_TASKS,

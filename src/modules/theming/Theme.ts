@@ -1,4 +1,10 @@
-import { Button, createTheme, type MantineColorsTuple, ScrollArea, Notification } from '@mantine/core';
+import {
+  Button,
+  createTheme,
+  type MantineColorsTuple,
+  Notification,
+  ScrollArea,
+} from '@mantine/core';
 
 const bookishColor: MantineColorsTuple = [
   '#f5f3ef',

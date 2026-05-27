@@ -1,6 +1,6 @@
-import { PluginSources } from '@/modules/bookRetrieval/constants/PluginSource.ts';
-import useMemoEnumOptions from '@/modules/common/hooks/useMemoEnumOptions.ts';
-import type { SelectOption } from '@/modules/common/types/SelectOption.ts';
+import { PluginSources } from '@/modules/bookRetrieval/constants/PluginSource';
+import useMemoEnumOptions from '@/modules/common/hooks/useMemoEnumOptions';
+import type { SelectOption } from '@/modules/common/types/SelectOption';
 import { useMemo } from 'react';
 
 function usePluginOptions(): SelectOption[] {

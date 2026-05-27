@@ -1,4 +1,4 @@
-import useAuthUser from '@/modules/auth/store/useAuthUser.ts';
+import useAuthUser from '@/modules/auth/store/useAuthUser';
 import { useMemo } from 'react';
 
 function useUserHasRole(role : string = "") {

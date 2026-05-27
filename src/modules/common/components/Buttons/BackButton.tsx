@@ -1,6 +1,6 @@
-import { useCommonI18N } from '@/i18n/hooks/useCommonI18N.ts';
-import { useNavigate } from 'react-router';
+import { useCommonI18N } from '@/i18n/hooks/useCommonI18N';
 import { Button, type ButtonProps } from '@mantine/core';
+import { useNavigate } from 'react-router';
 
 const BackButton = (props: ButtonProps) => {
 

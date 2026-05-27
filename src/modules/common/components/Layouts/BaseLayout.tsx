@@ -1,6 +1,6 @@
+import clsx from 'clsx';
 import type { ReactNode } from 'react';
 import classes from './BaseLayout.module.scss';
-import clsx from 'clsx';
 
 interface BaseLayoutRootProps {
   children: ReactNode;

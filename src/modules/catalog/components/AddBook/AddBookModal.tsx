@@ -1,10 +1,10 @@
-import { useCatalogI18N } from '@/i18n/hooks/useCatalogI18N.ts';
-import { useCommonI18N } from '@/i18n/hooks/useCommonI18N.ts';
+import { useCatalogI18N } from '@/i18n/hooks/useCatalogI18N';
+import { useCommonI18N } from '@/i18n/hooks/useCommonI18N';
 import AuthorSearchTagsInput from '@/modules/catalog/components/Inputs/AuthorSearchTagsInput';
 import GenreMultiSelect from '@/modules/catalog/components/Inputs/GenreMultiSelect';
 import TropeMultiSelect from '@/modules/catalog/components/Inputs/TropeMultiSelect';
 import { useAddBookMutation } from '@/modules/catalog/queries/useAddBookMutation';
-import { checkISBN13 } from '@/modules/catalog/utils/ISBNUtils.ts';
+import { checkISBN13 } from '@/modules/catalog/utils/ISBNUtils';
 import ErrorContent from '@/modules/common/components/Error/ErrorContent';
 import { Button, Group, Modal, NumberInput, Stack, Textarea, TextInput } from '@mantine/core';
 import { DateInput } from '@mantine/dates';
