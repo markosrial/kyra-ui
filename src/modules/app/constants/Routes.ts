@@ -1,4 +1,4 @@
-import { UserRole } from '@/clients/keycloak/RoleEnum';
+import { type UserRole, UserRoles } from '@/clients/keycloak/RoleEnum';
 
 interface Route {
   key: string;
@@ -7,30 +7,20 @@ interface Route {
 };
 
 const Routes = {
-  main: {
-    key: 'main',
-    path: '/',
-    roles: [],
+  catalog: {
+    key: 'catalog',
+    path: '/catalog/books',
+    roles: [UserRoles.READ_CATALOG],
   },
-  aa: {
-    key: 'Nav AA',
-    path: '/nav/aa',
-    roles: [],
+  bookRetrieval: {
+    key: 'bookRetrieval',
+    path: '/book-retrieval',
+    roles: [UserRoles.READ_RETRIEVAL_TASKS],
   },
-  bb: {
-    key: 'Nav BB',
-    path: '/nav/bb',
-    roles: [],
-  },
-  xxxx: {
-    key: 'xxxx',
-    path: '/xxxxx',
-    roles: [UserRole.READ_XXX],
-  },
-  yyyy: {
-    key: 'yyyy',
-    path: '/yyyy',
-    roles: [UserRole.READ_YYY],
+  bookDrafts: {
+    key: 'bookDrafts',
+    path: '/book-drafts',
+    roles: [UserRoles.READ_BOOK_DRAFTS],
   },
 } as const satisfies Record<string, Route>;
 

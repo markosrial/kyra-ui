@@ -1,7 +1,16 @@
 {
+  "ErrorFeedback": {
+    "defaultText": "Error loading data."
+  },
+  "LoadingFeedback": {
+    "defaultText": "Loading..."
+  },
+  "NoDataFeedback": {
+    "defaultText": "No results were found."
+  },
   "NotFoundPage": {
-    "title": "Something is not right...",
+    "button": "Go back to main page",
     "text": "Page you are trying to open does not exist. You may have mistyped the address, or the page has been moved to another URL. If you think this is an error contact support.",
-    "button": "Go back to main page"
+    "title": "Something is not right..."
   }
 }

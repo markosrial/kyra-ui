@@ -27,4 +27,4 @@ const useAuthUser = create<State & Actions>((set) => ({
   clear: () => set(() => initialState),
 }));
 
-export default useAuthUser
+export default useAuthUser;

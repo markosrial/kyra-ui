@@ -1,0 +1,100 @@
+{
+  "AddBookModal": {
+    "actions": {
+      "addBook": "Añadir libro"
+    },
+    "notification": {
+      "successMessage": "Libro añadido correctamente."
+    },
+    "title": "Añadir nuevo libro"
+  },
+  "BookDetailsPage": {
+    "breadcrumbs": {
+      "books": "Libros",
+      "catalog": "Catálogo"
+    },
+    "errorText": "Error cargando detalles del libro ...",
+    "mainSection": {
+      "authorsPrefix": "por",
+      "details": "Detalles",
+      "synopsis": "Sinópsis",
+      "synopsisHide": "Ocultar",
+      "synopsisShow": "Mostrar más"
+    },
+    "secondarySection": {
+      "title": "Clasificación & Contenido"
+    }
+  },
+  "BookForm": {
+    "placeholder": {
+      "authors": "Introduzca autores",
+      "genres": "Seleccione géneros",
+      "imageLink": "Introduzca la URL de la imagen",
+      "isbn": "Introduzca ISBN-13",
+      "numPages": "Introduzca el número de páginas",
+      "published": "Seleccione una fecha",
+      "synopsis": "Introduzca la sinopsis",
+      "title": "Introduzca título",
+      "tropes": "Seleccione tropos"
+    },
+    "validations": {
+      "authorsRequired": "Se debe indicar al menos 1 author",
+      "genresRequired": "Se debe indicar al menos 1 género",
+      "isbnFormat": "Error en el formato ISBN-13",
+      "isbnRequired": "ISBN es obligatorio",
+      "publishedRequired": "Fecha de publicación es obligatorio",
+      "synopsisRequired": "Sinopsis es obligatoria",
+      "titleRequired": "Título es oblogatorio"
+    }
+  },
+  "CatalogPage": {
+    "button": {
+      "addBook": "Añadir libro"
+    },
+    "filterDrawer": {
+      "applyButton": "Aplicar filtros",
+      "authorsPlaceholder": "Elige hasta {{max}} autores",
+      "cleanButton": "Limpiar filtros",
+      "fromDatePlaceholder": "Inicio del rango de fechas",
+      "genrePlaceholder": "Elige hasta {{max}} generos",
+      "title": "Filtrar resultados",
+      "toDatePlaceholder": "Fin del rango de fechas",
+      "tropePlaceholder": "Elige hasta {{max}} tropos"
+    },
+    "noFetchFeedbackText": "Encuentra tu libro ...",
+    "searchBar": {
+      "placeholder": "Buscar por palabras clave ..."
+    },
+    "title": "Catálogo"
+  },
+  "Inputs": {
+    "AuthorSearch": {
+      "nothingFoundText": "No hay autores que empiecen por {{text}} ..."
+    }
+  },
+  "UpdateBookModal": {
+    "notification": {
+      "successMessage": "Libro '{{title}}' actualzado correctamente."
+    },
+    "title": "Actualizar detalles del libro"
+  },
+  "props": {
+    "book": {
+      "authors": "Autores",
+      "fromDate": "Desde",
+      "genre": "Género",
+      "genres": "Géneros",
+      "imageLink": "Link imagen",
+      "isbn": "ISBN",
+      "numPages": "Número de páginas",
+      "published": "Publicado",
+      "published.long": "Fecha de publicación",
+      "synopsis": "Sinopsis",
+      "title": "Título",
+      "toDate": "Hasta",
+      "trope": "Tropo",
+      "tropes": "Tropos",
+      "tropesLong": "Tropos literarios"
+    }
+  }
+}

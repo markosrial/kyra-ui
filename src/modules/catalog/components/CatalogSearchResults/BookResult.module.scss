@@ -1,0 +1,33 @@
+.root {
+  &:hover {
+    cursor: pointer;
+    background-color: var(--kyra-primary-200) !important;
+  }
+
+  &:active {
+    transform: translateY(3px);
+  }
+
+  background-color: var(--kyra-primary-100) !important;
+  border: solid 1px var(--kyra-primary-300) !important;
+  box-shadow:  0 1px 2px var(--kyra-primary-100),
+               0 2px 4px var(--kyra-primary-300) !important;
+  display: flex;
+  width: 100%;
+  height: 100%;
+  overflow: hidden;
+}
+
+.content {
+  width: 100%;
+  height: 100%;
+}
+
+.detail {
+  flex: 1;
+  display: flex;
+}
+
+.detailStack {
+  flex: 1;
+}

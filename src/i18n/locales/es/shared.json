@@ -1,7 +1,16 @@
 {
+  "ErrorFeedback": {
+    "defaultText": "Error cargando datos."
+  },
+  "LoadingFeedback": {
+    "defaultText": "Cargando..."
+  },
+  "NoDataFeedback": {
+    "defaultText": "No se encontraron resultados."
+  },
   "NotFoundPage": {
-    "title": "Algo no fue bien...",
+    "button": "Volver a la página principal",
     "text": "La página que estás intentando abrir no existe. Puede que hayas escrito mal la dirección o que la página haya sido movida a otra URL. Si crees que se trata de un error, contacta con soporte.",
-    "button": "Volver a la página principal"
+    "title": "Algo no fue bien..."
   }
 }

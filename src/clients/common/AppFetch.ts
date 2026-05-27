@@ -1,14 +1,14 @@
-import { getServiceToken } from '@/clients/common/clientToken.ts';
+import { getServiceToken } from '@/clients/common/ClientToken.ts';
 import type { AxiosError, AxiosResponse, InternalAxiosRequestConfig } from 'axios';
 
 /** Types **/
 
-type FieldError = {
+export type FieldError = {
   field: string;
   message: string;
 };
 
-type ErrorDto = {
+export type ErrorDto = {
   error?: string;
   fieldErrors?: FieldError[];
 };
@@ -28,7 +28,7 @@ export interface KyraRequestConfig<D = unknown> extends InternalAxiosRequestConf
 
 /** Config callbacks **/
 
-type ErrorCallback = (exception: AppException) => void; // TODO check APPException
+type ErrorCallback = (exception: AppException) => void;
 type ReauthenticationCallback = () => Promise<void>;
 
 let errorCallback: ErrorCallback | undefined;

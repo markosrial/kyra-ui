@@ -1,7 +1,10 @@
 {
   "routes": {
-    "main": "Principal",
-    "routeA": "Ruta AA",
-    "routeB": "Ruta BB"
+    "catalog": "Catálogo",
+    "features": "Funciones",
+    "bookRetrieval": "Extracción de libros",
+    "bookRetrieval.description": "Ejecuta y gestiona tareas de extración de libros sobre fuentes externas",
+    "bookDrafts": "Borradores",
+    "bookDrafts.description": "Valida y acepta versiones de libros pendientes a incorporar al catálogo"
   }
 }
