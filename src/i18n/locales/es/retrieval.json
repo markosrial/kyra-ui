@@ -1,0 +1,113 @@
+{
+  "AutocompleteBookModal": {
+    "title": "Recuperar detalles de libro"
+  },
+  "BookDraftsPage": {
+    "header": {
+      "actions": {
+        "approveSelected": "Aprobar seleccionados",
+        "collapseAll": "Contraer todos",
+        "discardSelected": "Descartar seleccionados",
+        "expandAll": "Expandir todos"
+      },
+      "title": "Listado de borradores"
+    },
+    "subtitle": "Incluye o descarta los borradores de libros recuperados de tareas anteriores.",
+    "table": {
+      "actions": {
+        "collapse": "Contraer",
+        "expand": "Expandir"
+      },
+      "book": "Libro",
+      "cover": "Portada",
+      "isbn": "ISBN",
+      "more": "Más",
+      "synopsisPlaceholder": "Sinopsis no disponible."
+    },
+    "title": "Borradores de libros"
+  },
+  "CompleteDraftsModal": {
+    "message": "Se aprobarán {{total}} borradores de libros.",
+    "notification": {
+      "successMessage": "{{total}} borradores de libros aceptados e incluidos al catálogo."
+    },
+    "title": "Aprobar borradores"
+  },
+  "DiscardDraftsModal": {
+    "message": "Se descartarán {{total}} borradores de libros.",
+    "notification": {
+      "successMessage": "{{total}} borradores descartados correctamente."
+    },
+    "title": "Descartar borradores"
+  },
+  "GoogleBooksPluginForm": {
+    "label": {
+      "author": "Autor",
+      "genres": "Géneros",
+      "language": "Idioma"
+    },
+    "placeholder": {
+      "author": "Introduce author",
+      "genres": "Selecciona géneros",
+      "language": "Selecciona idioma"
+    },
+    "validations": {
+      "authorsRequired": "Se debe indicar al menos 1 author"
+    }
+  },
+  "HardcoverPluginForm": {
+    "label": {
+      "query": "Consulta",
+      "queryType": "Tipo"
+    },
+    "placeholder": {
+      "query": "Introduce una consulta de busqueda"
+    },
+    "validations": {
+      "queryRequired": "At least one author is required",
+      "queryTypeRequired": "At least one author is required"
+    }
+  },
+  "RetrievalTasks": {
+    "Active": {
+      "runningLabel": "{{count}} en ejecución",
+      "subtitle": "Consulta y opera sobre las tareas activas.",
+      "title": "Tareas activas"
+    },
+    "RecentFinished": {
+      "historyButton": "Historial",
+      "noRecentFinishedTasks": "No se encontraron tareas recientes.",
+      "subtitle": "Ejecuciones completadas en las últimas {{hoursBack}} horas.",
+      "title": "Tareas finalizadas recientemente"
+    },
+    "table": {
+      "actions": "Acciones",
+      "completedDates": "Inicio / Fin",
+      "retrieveDetails": "Libros nuevos / Recuperados",
+      "rows": {
+        "cancel": "Cancelar tarea"
+      },
+      "searchDetails": "Detalles de búsqueda",
+      "source": "Fuente",
+      "startedDates": "Inicio",
+      "status": "Estado"
+    }
+  },
+  "RetrievalTasksHistoryPage": {
+    "noDataText": "No se ha registrado ninguna tarea de extracción todavía.",
+    "subtitle": "Consulta todo el listado de tareas de extracción registadas.",
+    "title": "Historial de tareas de extracción"
+  },
+  "RetrievalTasksPage": {
+    "header": {
+      "newTask": "Nueva tarea"
+    },
+    "subtitle": "Supervisa las tareas de extracción activas y consulta las completadas recientemente.",
+    "title": "Tareas de extracción"
+  },
+  "props": {
+    "source": "Fuente",
+    "taskId": "ID de tarea",
+    "timestamp": "Fecha registro"
+  }
+}

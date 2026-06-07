@@ -1,6 +1,6 @@
-import type { KeycloakClaims } from '@/clients/keycloak/KeycloakClaims.ts';
-import { buildServiceRole } from '@/clients/keycloak/RoleEnum.ts';
-import type { AuthUser } from '@/modules/auth/store/useAuthUser.ts';
+import type { KeycloakClaims } from '@/clients/keycloak/KeycloakClaims';
+import { buildServiceRole } from '@/clients/keycloak/RoleEnum';
+import type { AuthUser } from '@/modules/auth/store/useAuthUser';
 import { jwtDecode } from 'jwt-decode';
 import type { User } from 'oidc-client-ts';
 

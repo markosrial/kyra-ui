@@ -9,7 +9,7 @@ void i18n
     lng: 'es',
     fallbackLng: 'en',
     defaultNS,
-    ns: ['app', 'auth', 'common', 'shared'],
+    ns: ['app', 'auth', 'catalog', 'common', 'shared'],
     interpolation: {
       escapeValue: false,
     },

@@ -1,0 +1,113 @@
+{
+  "AutocompleteBookModal": {
+    "title": "Retrieve book details"
+  },
+  "BookDraftsPage": {
+    "header": {
+      "actions": {
+        "approveSelected": "Approve selected",
+        "collapseAll": "Collapse all",
+        "discardSelected": "Discard selected",
+        "expandAll": "Expand all"
+      },
+      "title": "Draft list"
+    },
+    "subtitle": " Include or discard the book drafts retrieved from previous tasks.",
+    "table": {
+      "actions": {
+        "collapse": "Collapse",
+        "expand": "Expand"
+      },
+      "book": "Book",
+      "cover": "Cover",
+      "isbn": "ISBN",
+      "more": "More",
+      "synopsisPlaceholder": "No synopsis available."
+    },
+    "title": "Book drafts"
+  },
+  "CompleteDraftsModal": {
+    "message": "You are about to approve {{total}} book drafts.",
+    "notification": {
+      "successMessage": "{{total}} book drafts have been approved and added to the catalog."
+    },
+    "title": "Approve drafts"
+  },
+  "DiscardDraftsModal": {
+    "message": "You are about to discard {{total}} book drafts.",
+    "notification": {
+      "successMessage": "{{total}} book drafts have been discarded successfully."
+    },
+    "title": "Discard book drafts"
+  },
+  "GoogleBooksPluginForm": {
+    "label": {
+      "author": "Author",
+      "genres": "Genres",
+      "language": "Language"
+    },
+    "placeholder": {
+      "author": "Enter author",
+      "genres": "Select genres",
+      "language": "Select language"
+    },
+    "validations": {
+      "authorsRequired": "At least one author is required"
+    }
+  },
+  "HardcoverPluginForm": {
+    "label": {
+      "query": "Query",
+      "queryType": "Type"
+    },
+    "placeholder": {
+      "query": "Enter a search query"
+    },
+    "validations": {
+      "queryRequired": "At least one author is required",
+      "queryTypeRequired": "At least one author is required"
+    }
+  },
+  "RetrievalTasks": {
+    "Active": {
+      "runningLabel": "{{count}} running",
+      "subtitle": "Track and operate the active tasks.",
+      "title": "Active tasks"
+    },
+    "RecentFinished": {
+      "historyButton": "History",
+      "noRecentFinishedTasks": "No recent tasks found.",
+      "subtitle": "Execturions completed in the last {{hoursBack}} hours.",
+      "title": "Recent finished tasks"
+    },
+    "table": {
+      "actions": "Actions",
+      "completedDates": "Start / Finish",
+      "retrieveDetails": "New / Retrieved books",
+      "rows": {
+        "cancel": "Cancel task"
+      },
+      "searchDetails": "Search details",
+      "source": "Source",
+      "startedDates": "Start",
+      "status": "Status"
+    }
+  },
+  "RetrievalTasksHistoryPage": {
+    "noDataText": "No retrieval tasks were registered yet.",
+    "subtitle": "Check all the retrieval tasks list registered.",
+    "title": "Retrieval tasks history"
+  },
+  "RetrievalTasksPage": {
+    "header": {
+      "newTask": "New task"
+    },
+    "subtitle": "Track active retrieval tasks and check recent finished runs.",
+    "title": "Retrieval tasks"
+  },
+  "props": {
+    "source": "Source",
+    "taskId": "Task ID",
+    "timestamp": "Record date"
+  }
+}

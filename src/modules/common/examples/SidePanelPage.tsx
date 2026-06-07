@@ -1,4 +1,4 @@
-import BaseLayout from '@/modules/common/components/Layouts/BaseLayout.tsx';
+import BaseLayout from '@/modules/common/components/Layouts/BaseLayout';
 import { Button, Drawer, Group, ScrollArea, Text, Title } from '@mantine/core';
 import { useDisclosure } from '@mantine/hooks';
 

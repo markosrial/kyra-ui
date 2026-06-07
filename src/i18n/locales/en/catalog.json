@@ -1,0 +1,102 @@
+{
+  "AddBookModal": {
+    "actions": {
+      "addBook": "Add book"
+    },
+    "notification": {
+      "successMessage": "Book added successfully."
+    },
+    "title": "Add new book"
+  },
+  "BookDetailsPage": {
+    "breadcrumbs": {
+      "books": "Books",
+      "catalog": "Catalog"
+    },
+    "errorText": "Error loading book details ...",
+    "mainSection": {
+      "authorsPrefix": "by",
+      "details": "Details",
+      "synopsis": "Synopsis",
+      "synopsisHide": "Hide",
+      "synopsisShow": "Show more"
+    },
+    "secondarySection": {
+      "title": "Classification & Content"
+    }
+  },
+  "BookForm": {
+    "placeholder": {
+      "authors": "Enter authors",
+      "genres": "Select genres",
+      "imageLink": "Enter image URL",
+      "isbn": "Enter ISBN-13",
+      "numPages": "Enter number of pages",
+      "published": "Select date",
+      "synopsis": "Enter synopsis",
+      "title": "Enter title",
+      "tropes": "Select tropes"
+    },
+    "validations": {
+      "authorsRequired": "At least one author is required",
+      "genresRequired": "At least one genre is required",
+      "isbnFormat": "ISBN-13 format error",
+      "isbnRequired": "ISBN is required",
+      "publishedRequired": "Published date is required",
+      "synopsisRequired": "Synopsis is required",
+      "titleRequired": "Title is required"
+    }
+  },
+  "CatalogPage": {
+    "button": {
+      "addBook": "Add book"
+    },
+    "filterDrawer": {
+      "applyButton": "Apply filters",
+      "authorsPlaceholder": "Choose up to {{max}} authors",
+      "cleanButton": "Clean filters",
+      "fromDatePlaceholder": "Date start range",
+      "genrePlaceholder": "Choose up to {{max}} genres",
+      "title": "Filter results",
+      "toDatePlaceholder": "Date end range",
+      "tropePlaceholder": "Choose up to {{max}} tropes"
+    },
+    "noFetchFeedbackText": "Search your book ...",
+    "searchBar": {
+      "placeholder": "Search books by keywords ..."
+    },
+    "title": "Catalog",
+    "subtitle": "Find you books by keywords or other filtering properties."
+  },
+  "Inputs": {
+    "AuthorSearch": {
+      "nothingFoundText": "No authors starting with {{text}} ..."
+    }
+  },
+  "UpdateBookModal": {
+    "notification": {
+      "successMessage": "Book '{{title}}' updated successfully."
+    },
+    "title": "Update book details"
+  },
+  "props": {
+    "book": {
+      "authors": "Authors",
+      "fromDate": "From date",
+      "genre": "Genre",
+      "genres": "Genres",
+      "imageLink": "Image link",
+      "isbn": "ISBN",
+      "isbn13": "ISBN-13",
+      "numPages": "Number of pages",
+      "published": "Published",
+      "published.long": "Published date",
+      "synopsis": "synopsis",
+      "title": "title",
+      "toDate": "To date",
+      "trope": "Tropes",
+      "tropes": "Tropes",
+      "tropesLong": "Literary tropes"
+    }
+  }
+}

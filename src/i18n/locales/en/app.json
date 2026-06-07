@@ -1,7 +1,10 @@
 {
   "routes": {
-    "main": "Main",
-    "routeA": "Route AA",
-    "routeB": "Route BB"
+    "catalog": "Catalog",
+    "features": "Features",
+    "bookRetrieval": "Book retrieval",
+    "bookRetrieval.description": "Executes and manages tasks to retrieve books from external sources",
+    "bookDrafts": "Book drafts",
+    "bookDrafts.description": "Validates and accepts pending book versions to be incorporated into the catalog”"
   }
 }

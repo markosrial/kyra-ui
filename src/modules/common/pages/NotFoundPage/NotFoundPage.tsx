@@ -1,6 +1,5 @@
 import image from '@/assets/images/error-404-pana.svg';
-import { useSharedI18N } from '@/i18n/hooks/useSharedI18N.ts';
-import Routes from '@/modules/app/constants/Routes.ts';
+import { useSharedI18N } from '@/i18n/hooks/useSharedI18N';
 import { Button, Container, Image, SimpleGrid, Text, Title } from '@mantine/core';
 import { useNavigate } from 'react-router';
 import classes from './NotFoundPage.module.scss';
@@ -17,7 +16,7 @@ function NotFoundPage() {
         <div>
           <Title order={3} pb="md">{t('NotFoundPage.title')}</Title>
           <Text c="dimmed" size="md">{t('NotFoundPage.text')}</Text>
-          <Button variant="outline" size="md" mt="xl" className={classes.control} onClick={() => navigate(Routes.main.path)}>
+          <Button variant="outline" size="md" mt="xl" className={classes.control} onClick={() => navigate('/')}>
             {t('NotFoundPage.button')}
           </Button>
         </div>
