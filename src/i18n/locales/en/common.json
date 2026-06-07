@@ -1,10 +1,13 @@
 {
   "actions": {
     "cancel": "Cancel",
+    "confirm": "Confirm",
     "continue": "Continue",
     "edit": "Edit",
     "goBack": "Go back",
+    "load": "Load",
     "logout": "Logout",
+    "refresh": "Refresh",
     "retry": "Retry",
     "saveChanges": "Save changes",
     "search": "Search"
@@ -60,8 +63,8 @@
       "TITLE": "Title / Serie"
     },
     "locales": {
-      "es-ES": "Spanish",
-      "en-US": "English"
+      "es": "Spanish",
+      "en": "English"
     },
     "retrievalPlugins": {
       "GOOGLE": "Google Books API",
@@ -135,6 +138,7 @@
     "completed": "Completed",
     "error": "Error",
     "filters": "Filters",
+    "lastUpdate": "Last update",
     "more": "More",
     "options": "Options",
     "visualization": "Visualization"

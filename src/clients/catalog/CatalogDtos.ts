@@ -22,10 +22,10 @@ export interface BookDto {
   genres: string[],
   tropes: string[],
   authors: string[],
-  published: Date,
+  published?: Date | null,
+  numPages: number,
   synopsis: string,
   imageLink?: string
-  numPages: number,
 }
 
 export interface BookHighlightDto {

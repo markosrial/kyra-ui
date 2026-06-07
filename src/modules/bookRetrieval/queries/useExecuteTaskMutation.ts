@@ -7,12 +7,12 @@ import { useMutation, type UseMutationOptions, useQueryClient } from '@tanstack/
 
 type ExecuteTaskMutationProps = {
   onSuccess?: (data: RetrievalTaskDto) => void;
-  notifyError?: boolean
+  notifyError?: boolean;
 } & UseMutationOptions<RetrievalTaskDto, AppException, PluginRetrievalParams>;
 
 export const useExecuteTaskMutation = ({ onSuccess, ...props }: ExecuteTaskMutationProps) => {
   const queryClient = useQueryClient();
-  
+
   return useMutation({
     mutationFn: async (pluginRequest: PluginRetrievalParams) => {
       return catalogService.triggerRetrievalTask(pluginRequest);
@@ -20,9 +20,10 @@ export const useExecuteTaskMutation = ({ onSuccess, ...props }: ExecuteTaskMutat
     // Wrap onSuccess with query invalidation
     onSuccess: (data) => {
       // Optimistic update - Add the new retrieval task to active tasks
-      queryClient.setQueryData([GET_ACTIVE_RETRIEVAL_TASKS], (prev: PageResultDto<RetrievalTaskDto>) => ({
+      void queryClient.setQueryData([GET_ACTIVE_RETRIEVAL_TASKS], (prev: PageResultDto<RetrievalTaskDto>) => ({
         ...prev,
         items: [data, ...prev.items],
+        totalElements: (prev.totalElements ?? 0) + 1,
       }));
       onSuccess?.(data);
     },

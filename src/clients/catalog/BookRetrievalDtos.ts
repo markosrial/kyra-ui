@@ -4,32 +4,34 @@ export interface RetrievalOptionsDto {
 }
 
 export interface RetrievalTaskDto {
-  id: string,
-  status: string,
-  retrievalSearch: string,
-  totalNewBooks: number,
+  id: string;
+  status: string;
+  params: PluginRetrievalParams;
+  totalNewBooks: number;
   totalRetrievedBooks: number;
   createdAt: Date;
-  completedAt?: Date
+  completedAt?: Date;
+}
+
+export interface BookDetailsDto {
+  id: string;
+  isbn: string;
+  title: string;
+  genres: string[];
+  tropes: string[];
+  authors: string[];
+  published?: Date;
+  synopsis: string;
+  imageLink?: string;
+  numPages?: number;
 }
 
 export interface BookDraftDto {
-  id: string,
-  retrievalTask: string,
-  timestamp: Date,
-  source: string,
-  book: {
-    id: string,
-    isbn: string,
-    title: string,
-    genres: string[],
-    tropes: string[],
-    authors: string[],
-    published?: Date,
-    synopsis: string,
-    imageLink?: string
-    numPages?: number,
-  }
+  id: string;
+  retrievalTask: string;
+  timestamp: Date;
+  source: string;
+  book: BookDetailsDto;
 }
 
 export interface GoogleBooksRetrievalParams {
@@ -40,7 +42,6 @@ export interface GoogleBooksRetrievalParams {
   language?: string;
 }
 
-
 export interface HardcoverRetrievalParams {
   query: string;
   queryType: string[];
@@ -48,10 +49,10 @@ export interface HardcoverRetrievalParams {
 
 export type PluginRetrievalParams =
   | {
-  source: 'GOOGLE';
-  params: GoogleBooksRetrievalParams;
-}
+      source: 'GOOGLE';
+      params: GoogleBooksRetrievalParams;
+    }
   | {
-  source: 'HARDCOVER';
-  params: HardcoverRetrievalParams;
-};
+      source: 'HARDCOVER';
+      params: HardcoverRetrievalParams;
+    };

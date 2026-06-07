@@ -8,11 +8,10 @@ import { useNavigate } from 'react-router';
 import classes from './BookResult.module.scss';
 
 type BookResultProps = {
-  book: BookHitDto | BookDto
-}
+  book: BookHitDto | BookDto;
+};
 
 const BookResult = ({ book }: BookResultProps) => {
-
   const navigate = useNavigate();
 
   const { t } = useCatalogI18N();
@@ -22,9 +21,7 @@ const BookResult = ({ book }: BookResultProps) => {
   }
 
   return (
-    <Paper className={classes.root} withBorder radius="md"
-           onClick={() => navigate(`/catalog/books/${book.id}`)}
-    >
+    <Paper className={classes.root} withBorder radius="md" onClick={() => navigate(`/catalog/books/${book.id}`)}>
       <Flex className={classes.content} p="sm">
         <Image
           src={book.imageLink || 'https://placehold.co/100x160?text=No+cover'}
@@ -45,24 +42,21 @@ const BookResult = ({ book }: BookResultProps) => {
                   text={book.title}
                 />
               </Text>
-              <AuthorBadgeList authors={book.authors}
-                               maxAuthors={1}
-                               variant="default"
-                               c="wine.9"
-                               size="md" />
+              <AuthorBadgeList authors={book.authors} maxAuthors={1} variant="default" c="wine.9" size="md" />
             </Stack>
             <Group gap={6}>
-              <Text size="sm">
-                {t('props.book.published') + ": "}
-              </Text>
+              <Text size="sm">{t('props.book.published') + ': '}</Text>
               <Text size="sm" tt="capitalize">
-                <DateFormat date={book.published} options={{
-                  month: 'short',
-                  year: 'numeric',
-                }}/>
+                <DateFormat
+                  date={book.published}
+                  options={{
+                    month: 'short',
+                    year: 'numeric',
+                  }}
+                  fallback="-"
+                />
               </Text>
             </Group>
-
           </Stack>
         </Box>
       </Flex>

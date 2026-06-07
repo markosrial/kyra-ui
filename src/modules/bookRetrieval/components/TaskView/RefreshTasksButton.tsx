@@ -2,12 +2,14 @@ import {
   GET_ACTIVE_RETRIEVAL_TASKS,
   GET_RECENT_FINISHED_RETRIEVAL_TASKS,
 } from '@/modules/bookRetrieval/queries/QueryType';
-import { Button } from '@mantine/core';
-import { IconRefresh } from '@tabler/icons-react';
+import { Button, type ButtonProps } from '@mantine/core';
+import { IconReload } from '@tabler/icons-react';
 import { useIsFetching, useQueryClient } from '@tanstack/react-query';
 import { useCallback, useMemo } from 'react';
+import { useCommonI18N } from '@/i18n/hooks/useCommonI18N';
 
-const RefreshTasksButton = () => {
+const RefreshTasksButton = (props: ButtonProps) => {
+  const { t } = useCommonI18N();
 
   const fetchingActive = useIsFetching({ queryKey: [GET_ACTIVE_RETRIEVAL_TASKS] });
   const fetchingRecents = useIsFetching({ queryKey: [GET_RECENT_FINISHED_RETRIEVAL_TASKS] });
@@ -16,7 +18,7 @@ const RefreshTasksButton = () => {
 
   const isFetching = useMemo(() => {
     return fetchingActive + fetchingRecents > 0;
-  }, [fetchingActive, fetchingActive]);
+  }, [fetchingActive, fetchingRecents]);
 
   const handleRefetch = useCallback(() => {
     void queryClient.invalidateQueries({
@@ -28,9 +30,14 @@ const RefreshTasksButton = () => {
   }, [queryClient]);
 
   return (
-    <Button variant="transparent" leftSection={<IconRefresh size={16} />} loading={isFetching}
-            disabled={isFetching} onClick={handleRefetch}>
-      Refresh
+    <Button
+      {...props}
+      leftSection={<IconReload size={16} />}
+      loading={isFetching}
+      disabled={isFetching}
+      onClick={handleRefetch}
+    >
+      {t('actions.refresh')}
     </Button>
   );
 };

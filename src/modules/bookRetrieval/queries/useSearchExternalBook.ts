@@ -2,24 +2,25 @@ import { catalogService } from '@/clients';
 import type { BookDraftDto } from '@/clients/catalog/BookRetrievalDtos';
 import { SEARCH_EXTERNAL_BOOK_DETAILS } from '@/modules/bookRetrieval/queries/QueryType';
 import { useQuery, type UseQueryOptions } from '@tanstack/react-query';
+import type { AppException } from '@/clients/common/appFetch.ts';
 
 type SearchType = 'byIsbn' | 'byTitle';
 
-type SearchExternalBookProps = {
-  searchType: SearchType,
-  value: string
-} & Omit<
-  UseQueryOptions<BookDraftDto[]>,
-  'queryKey' | 'queryFn'
->;
+export type SearchOption = {
+  searchKind: SearchType;
+  value: string;
+};
 
-export const useSearchExternalBook = ({ searchType, value, ...props }: SearchExternalBookProps) => {
+type SearchExternalBookProps = SearchOption &
+  Omit<UseQueryOptions<BookDraftDto[], AppException>, 'queryKey' | 'queryFn'>;
+
+export const useSearchExternalBook = ({ searchKind, value, ...props }: SearchExternalBookProps) => {
   return useQuery({
     queryKey: [SEARCH_EXTERNAL_BOOK_DETAILS],
     queryFn: async () => {
       let data = [];
 
-      switch (searchType) {
+      switch (searchKind) {
         case 'byIsbn':
           data = await catalogService.retrieveBookByISBN(value);
           break;

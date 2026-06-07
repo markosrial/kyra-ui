@@ -4,8 +4,7 @@ import { Container, Loader, Stack, Text } from '@mantine/core';
 import classes from './LoadingFeedback.module.scss';
 
 function LoadingFeedback() {
-
-  const {t} = useSharedI18N();
+  const { t } = useSharedI18N();
 
   return (
     <Container className={classes.root}>
@@ -14,13 +13,11 @@ function LoadingFeedback() {
           <Loader type="bars" />
         </div>
         <div>
-          <Text c="blue" size="lg">
-            {t('LoadingFeedback.defaultText')}
-          </Text>
+          <Text size="lg">{t('LoadingFeedback.defaultText')}</Text>
         </div>
       </Stack>
     </Container>
   );
-};
+}
 
 export default LoadingFeedback;

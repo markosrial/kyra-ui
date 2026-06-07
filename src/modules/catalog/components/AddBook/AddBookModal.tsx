@@ -6,16 +6,22 @@ import TropeMultiSelect from '@/modules/catalog/components/Inputs/TropeMultiSele
 import { useAddBookMutation } from '@/modules/catalog/queries/useAddBookMutation';
 import { checkISBN13 } from '@/modules/catalog/utils/ISBNUtils';
 import ErrorContent from '@/modules/common/components/Error/ErrorContent';
-import { Button, Group, Modal, NumberInput, Stack, Textarea, TextInput } from '@mantine/core';
+import { ActionIcon, Button, Group, Modal, NumberInput, Stack, Textarea, TextInput } from '@mantine/core';
 import { DateInput } from '@mantine/dates';
 import { useForm } from '@mantine/form';
 import { notifications } from '@mantine/notifications';
 import { useTranslation } from 'react-i18next';
+import { useMemo, useState } from 'react';
+import type { SearchOption } from '@/modules/bookRetrieval/queries/useSearchExternalBook.ts';
+import { useDisclosure } from '@mantine/hooks';
+import AutocompleteBookModal from '@/modules/bookRetrieval/components/AutocompleBook/AutocompleteBookModal';
+import { IconSearch } from '@tabler/icons-react';
+import type { BookDetailsDto } from '@/clients/catalog/BookRetrievalDtos';
 
 type AddBookModalProps = {
   opened: boolean;
   close: () => void;
-}
+};
 
 type BookFormValues = {
   isbn: string;
@@ -27,15 +33,17 @@ type BookFormValues = {
   synopsis: string;
   imageLink: string;
   numPages?: number;
-}
+};
 
 const AddBookModal = ({ opened, close }: AddBookModalProps) => {
+  const [autocompleteOptions, setAutocompleteOption] = useState<SearchOption | undefined>(undefined);
+  const [autocompleteOpened, { open: openAutocomplete, close: closeAutocomplete }] = useDisclosure(false);
 
   const { t } = useCatalogI18N();
   const { t: tc } = useCommonI18N();
   const { i18n } = useTranslation();
 
-  const form = useForm({
+  const form = useForm<BookFormValues>({
     initialValues: {
       isbn: '',
       title: '',
@@ -82,6 +90,43 @@ const AddBookModal = ({ opened, close }: AddBookModalProps) => {
     },
   });
 
+  const formProps = useMemo(() => {
+    const isbnValue = form.getInputProps('isbn').value.trim();
+    const titleValue = form.getInputProps('title').value.trim();
+
+    return {
+      isbnValue,
+      titleValue,
+      disabledSearchByISBN: isbnValue.length === 0,
+      disabledSearchByTitle: titleValue.length === 0,
+    };
+  }, [form]);
+
+  const handleOpenAutocomplete = (option: SearchOption) => {
+    setAutocompleteOption(option);
+    openAutocomplete();
+  };
+
+  const handleCloseAutocomplete = () => {
+    setAutocompleteOption(undefined);
+    closeAutocomplete();
+  };
+
+  const handleLoadBook = (book: BookDetailsDto) => {
+    form.setValues({
+      isbn: book.isbn || '',
+      title: book.title || '',
+      authors: book.authors || [],
+      genres: book.genres || [],
+      tropes: book.tropes || [],
+      published: book.published,
+      synopsis: book.synopsis || '',
+      imageLink: book.imageLink || '',
+      numPages: book.numPages,
+    });
+    closeAutocomplete();
+  };
+
   const onAddBook = async (data: BookFormValues) => {
     const bookData = {
       isbn: data.isbn.trim(),
@@ -98,95 +143,116 @@ const AddBookModal = ({ opened, close }: AddBookModalProps) => {
   };
 
   return (
-    <>
-      <Modal opened={opened} onClose={close} title={t('AddBookModal.title')} size="lg">
-        <Modal.Body>
-          <form onSubmit={form.onSubmit(async (values) => onAddBook(values))}>
-            <Stack>
-              <Group grow>
-                <TextInput
-                  {...form.getInputProps('isbn')}
-                  label={t('props.book.isbn')}
-                  placeholder={t('BookForm.placeholder.isbn')}
-                  type="number"
-                  required
-                />
-              </Group>
-
-              <Group grow>
-                <TextInput
-                  {...form.getInputProps('title')}
-                  label={t('props.book.title')}
-                  placeholder={t('BookForm.placeholder.title')}
-                  required
-
-                />
-              </Group>
-
-              <AuthorSearchTagsInput
-                {...form.getInputProps('authors')}
-                label={t('props.book.authors')}
-                placeholder={t('BookForm.placeholder.authors')}
-                required
-              />
-
-              <GenreMultiSelect
-                {...form.getInputProps('genres')}
-                label={t('props.book.genres')}
-                placeholder={t('BookForm.placeholder.genres')}
-                required
-                searchable
-              />
-
-              <TropeMultiSelect
-                {...form.getInputProps('tropes')}
-                label={t('props.book.tropes')}
-                placeholder={t('BookForm.placeholder.tropes')}
-                searchable
-              />
-
-              <Group grow>
-                <DateInput
-                  {...form.getInputProps('published')}
-                  label={t('props.book.published.long')}
-                  placeholder={t('BookForm.placeholder.published')}
-                  required
-                  clearable
-                  locale={i18n.language}
-                  valueFormat="DD MMMM YYYY"
-                />
-                <NumberInput
-                  {...form.getInputProps('numPages')}
-                  label={t('props.book.numPages')}
-                  placeholder={t('BookForm.placeholder.numPages')}
-                />
-              </Group>
-
-              <Textarea
-                {...form.getInputProps('synopsis')}
-                label={t('props.book.synopsis')}
-                placeholder={t('BookForm.placeholder.synopsis')}
-                required
-                autosize
-                minRows={3}
-                maxRows={7}
-              />
-
+    <Modal opened={opened} onClose={close} title={t('AddBookModal.title')} size="lg">
+      <Modal.Body>
+        <form onSubmit={form.onSubmit(async (values) => onAddBook(values))}>
+          <Stack>
+            <Group grow>
               <TextInput
-                {...form.getInputProps('imageLink')}
-                label={t('props.book.imageLink')}
-                placeholder={t('BookForm.placeholder.imageLink')}
-                type="url"
+                {...form.getInputProps('isbn')}
+                label={t('props.book.isbn')}
+                placeholder={t('BookForm.placeholder.isbn')}
+                type="number"
+                required
+                rightSection={
+                  <ActionIcon
+                    variant="subtle"
+                    onClick={() => handleOpenAutocomplete({ searchKind: 'byIsbn', value: formProps.isbnValue })}
+                    disabled={formProps.disabledSearchByISBN}
+                  >
+                    <IconSearch />
+                  </ActionIcon>
+                }
               />
+            </Group>
 
-              <Button type="submit" loading={isPending}>
-                {t('AddBookModal.actions.addBook')}
-              </Button>
-            </Stack>
-          </form>
-        </Modal.Body>
-      </Modal>
-    </>
+            <Group grow>
+              <TextInput
+                {...form.getInputProps('title')}
+                label={t('props.book.title')}
+                placeholder={t('BookForm.placeholder.title')}
+                required
+                rightSection={
+                  <ActionIcon
+                    variant="subtle"
+                    onClick={() => handleOpenAutocomplete({ searchKind: 'byTitle', value: formProps.titleValue })}
+                    disabled={formProps.disabledSearchByTitle}
+                  >
+                    <IconSearch />
+                  </ActionIcon>
+                }
+              />
+            </Group>
+
+            <AuthorSearchTagsInput
+              {...form.getInputProps('authors')}
+              label={t('props.book.authors')}
+              placeholder={t('BookForm.placeholder.authors')}
+              required
+            />
+
+            <GenreMultiSelect
+              {...form.getInputProps('genres')}
+              label={t('props.book.genres')}
+              placeholder={t('BookForm.placeholder.genres')}
+              required
+              searchable
+            />
+
+            <TropeMultiSelect
+              {...form.getInputProps('tropes')}
+              label={t('props.book.tropes')}
+              placeholder={t('BookForm.placeholder.tropes')}
+              searchable
+            />
+
+            <Group grow>
+              <DateInput
+                {...form.getInputProps('published')}
+                label={t('props.book.published.long')}
+                placeholder={t('BookForm.placeholder.published')}
+                required
+                clearable
+                locale={i18n.language}
+                valueFormat="DD MMMM YYYY"
+              />
+              <NumberInput
+                {...form.getInputProps('numPages')}
+                label={t('props.book.numPages')}
+                placeholder={t('BookForm.placeholder.numPages')}
+              />
+            </Group>
+
+            <Textarea
+              {...form.getInputProps('synopsis')}
+              label={t('props.book.synopsis')}
+              placeholder={t('BookForm.placeholder.synopsis')}
+              required
+              autosize
+              minRows={3}
+              maxRows={7}
+            />
+
+            <TextInput
+              {...form.getInputProps('imageLink')}
+              label={t('props.book.imageLink')}
+              placeholder={t('BookForm.placeholder.imageLink')}
+              type="url"
+            />
+
+            <Button type="submit" loading={isPending}>
+              {t('AddBookModal.actions.addBook')}
+            </Button>
+          </Stack>
+        </form>
+      </Modal.Body>
+      <AutocompleteBookModal
+        searchOption={autocompleteOptions}
+        opened={autocompleteOpened}
+        close={handleCloseAutocomplete}
+        onLoadBook={handleLoadBook}
+      />
+    </Modal>
   );
 };
 

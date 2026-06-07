@@ -1,34 +1,44 @@
-// import React from 'react';
-// import { notifications } from '@mantine/notifications';
-// import { Button, Group, Modal, Text } from '@mantine/core';
-// import { useCompleteBookDraftsMutation } from '@/modules/bookRetrieval/queries/useCompleteBookDraftsMutation';
-//
-// const CompleteDraftsModal = ({ draftIds, opened = false, close }) => {
-//   const { isPending, mutate: complete } = useCompleteBookDraftsMutation({
-//     onSuccess: (data) => {
-//       notifications.show({
-//         title: 'Success',
-//         message: `Added ${data.length} books to catalog successfully`,
-//         color: 'green',
-//       });
-//       close();
-//     },
-//     notifyError: true,
-//   });
-//
-//   return (
-//     <Modal opened={opened} onClose={close} title="Discard Drafts">
-//       <Text>You are about to add {draftIds.length} book to catalog.</Text>
-//       <Group justify="flex-end" mt="md">
-//         <Button variant="light" onClick={close}>
-//           Cancel
-//         </Button>
-//         <Button color="green" loading={isPending} onClick={() => complete(draftIds)}>
-//           Confirm
-//         </Button>
-//       </Group>
-//     </Modal>
-//   );
-// };
-//
-// export default CompleteDraftsModal;
+import { notifications } from '@mantine/notifications';
+import { Button, Group, Modal, Text } from '@mantine/core';
+import { useCompleteBookDraftsMutation } from '@/modules/bookRetrieval/queries/useCompleteBookDraftsMutation';
+import { useRetrievalI18N } from '@/i18n/hooks/useRetrievalI18N';
+import { useCommonI18N } from '@/i18n/hooks/useCommonI18N';
+
+type CompleteDraftsModalProps = {
+  draftIds: string[];
+  opened: boolean;
+  close: () => void;
+};
+
+const CompleteDraftsModal = ({ draftIds, opened = false, close }: CompleteDraftsModalProps) => {
+  const { t } = useRetrievalI18N();
+  const { t: tc } = useCommonI18N();
+
+  const { isPending, mutate: complete } = useCompleteBookDraftsMutation({
+    onSuccess: (data) => {
+      notifications.show({
+        title: tc('labels.completed'),
+        message: t('CompleteDraftsModal.notification.successMessage', { total: data.length }),
+        color: 'green',
+      });
+      close();
+    },
+    notifyError: true,
+  });
+
+  return (
+    <Modal opened={opened} onClose={close} title={t('CompleteDraftsModal.title')}>
+      <Text>{t('CompleteDraftsModal.message', { total: draftIds.length })}</Text>
+      <Group justify="flex-end" grow gap="sm" mt="md">
+        <Button variant="outline" disabled={isPending} onClick={close}>
+          {tc('actions.cancel')}
+        </Button>
+        <Button variant="filled" loading={isPending} onClick={() => complete(draftIds)}>
+          {tc('actions.confirm')}
+        </Button>
+      </Group>
+    </Modal>
+  );
+};
+
+export default CompleteDraftsModal;

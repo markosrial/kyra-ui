@@ -10,14 +10,19 @@ import BaseLayout from '@/modules/common/components/Layouts/BaseLayout';
 import { Button, Container, Drawer, Group, ScrollArea, Stack, Text, Title } from '@mantine/core';
 import { IconReload } from '@tabler/icons-react';
 import { keepPreviousData } from '@tanstack/react-query';
-import React from 'react';
+import { useState } from 'react';
 
+import classes from './RetrievalTasksHistoryPage.module.scss';
+import { useCommonI18N } from '@/i18n/hooks/useCommonI18N';
+import { useRetrievalI18N } from '@/i18n/hooks/useRetrievalI18N';
 
 type TaskViewContentProps = {
-  data?: PageResultDto<RetrievalTaskDto>
-}
+  data?: PageResultDto<RetrievalTaskDto>;
+};
 
-const TaskViewContent = ({ data }: TaskViewContentProps) => {
+function TaskViewContent({ data }: TaskViewContentProps) {
+
+  const { t } = useRetrievalI18N();
 
   if (!data) {
     return null;
@@ -25,14 +30,17 @@ const TaskViewContent = ({ data }: TaskViewContentProps) => {
 
   // When no single historic elements in the service show the feedback
   if (data.items?.length === 0 && data.totalElements === 0 && data.pageSize > 0) {
-    return <NoDataFeedback mainText="No retrieval tasks were executed yet." />;
+    return <NoDataFeedback mainText={t('RetrievalTasksHistoryPage.noDataText')} />;
   }
 
-  return <TasksList tasks={data.items} stickyHeader />;
-};
+  return <TasksList className={classes.taskList} tasks={data.items} stickyHeader />;
+}
 
-const RetrievalTasksHistoryPage = () => {
-  const [page, setPage] = React.useState(0);
+function RetrievalTasksHistoryPage() {
+  const [page, setPage] = useState(0);
+
+  const { t } = useRetrievalI18N();
+  const { t: tc } = useCommonI18N();
 
   const { isLoading, isLoadingError, isFetching, data, error, refetch } = useSearchTasks({
     page,
@@ -59,10 +67,10 @@ const RetrievalTasksHistoryPage = () => {
           <Group justify="space-between" align="center" mb="md">
             <Stack gap="0">
               <Title order={1} fw={300} c="dark">
-                Retrieval tasks
+                {t('RetrievalTasksHistoryPage.title')}
               </Title>
               <Text c="dimmed" size="sm">
-                Track active retrieval tasks and check recent finished runs.
+                {t('RetrievalTasksHistoryPage.subtitle')}
               </Text>
             </Stack>
             <Button
@@ -73,7 +81,7 @@ const RetrievalTasksHistoryPage = () => {
               disabled={false}
               onClick={() => refetch()}
             >
-              Refresh
+              {tc('actions.refresh')}
             </Button>
           </Group>
         </Container>
@@ -97,6 +105,6 @@ const RetrievalTasksHistoryPage = () => {
       </BaseLayout.Footer>
     </BaseLayout>
   );
-};
+}
 
 export default RetrievalTasksHistoryPage;

@@ -2,34 +2,37 @@ import type { RetrievalTaskDto } from '@/clients/catalog/BookRetrievalDtos';
 import type { PageResultDto } from '@/clients/common/CommonDtos';
 import TasksList from '@/modules/bookRetrieval/components/TaskView/TasksList';
 import TasksPagination from '@/modules/bookRetrieval/components/TaskView/TasksPagination';
-import {
-  useGetRecentFinishedTasks,
-} from '@/modules/bookRetrieval/queries/useGetRecentFinishedTasks';
+import { useGetRecentFinishedTasks } from '@/modules/bookRetrieval/queries/useGetRecentFinishedTasks';
 import ErrorFeedback from '@/modules/common/components/Feedback/ErrorFeedback';
 import LoadingFeedback from '@/modules/common/components/Feedback/LoadingFeedback';
 import NoDataFeedback from '@/modules/common/components/Feedback/NoDataFeedback';
 import { Button, Card, Group, Image, Stack, Text, Title } from '@mantine/core';
 import { IconHistory } from '@tabler/icons-react';
 import { keepPreviousData } from '@tanstack/react-query';
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import { useNavigate } from 'react-router';
 import noData from '@/assets/images/empty-brot.svg';
+import { useRetrievalI18N } from '@/i18n/hooks/useRetrievalI18N';
 
 type TaskViewContentProps = {
-  data?: PageResultDto<RetrievalTaskDto>,
-  isLoading: boolean,
-  onChangePage: (newPage: number) => void
-}
+  data?: PageResultDto<RetrievalTaskDto>;
+  isLoading: boolean;
+  onChangePage: (newPage: number) => void;
+};
 
 const TaskViewContent = ({ data, isLoading, onChangePage }: TaskViewContentProps) => {
+  const { t } = useRetrievalI18N();
+
   if (!data) {
     return null;
   }
 
   if (data.items?.length === 0) {
-    return <NoDataFeedback mainText="No recent tasks found.">
-      <Image mah="200" src={noData} alt="Search data" />
-    </NoDataFeedback>;
+    return (
+      <NoDataFeedback mainText={t('RetrievalTasks.RecentFinished.noRecentFinishedTasks')}>
+        <Image mah="200" src={noData} alt="Search data" />
+      </NoDataFeedback>
+    );
   }
 
   return (
@@ -47,16 +50,26 @@ const TaskViewContent = ({ data, isLoading, onChangePage }: TaskViewContentProps
   );
 };
 
-const RecentFinishedTasksView = () => {
+type RecentFinishedTasksViewProps = {
+  setLastUpdate: (timestamp: number) => void;
+};
+
+const RecentFinishedTasksView = ({ setLastUpdate }: RecentFinishedTasksViewProps) => {
   const [page, setPage] = useState<number>(0);
-  const navigate = useNavigate();
   const hoursBack = 12;
 
-  const { isLoading, isLoadingError, isFetching, data, error } = useGetRecentFinishedTasks({
-    hoursBack: 1440, // TODO just hoursBack
+  const { t } = useRetrievalI18N();
+  const navigate = useNavigate();
+
+  const { isLoading, isLoadingError, isFetching, data, dataUpdatedAt, error } = useGetRecentFinishedTasks({
+    hoursBack,
     page,
     placeholderData: keepPreviousData,
   });
+
+  useEffect(() => {
+    setLastUpdate(dataUpdatedAt);
+  }, [dataUpdatedAt, setLastUpdate]);
 
   if (isLoading) {
     return <LoadingFeedback />;
@@ -66,14 +79,15 @@ const RecentFinishedTasksView = () => {
     return <ErrorFeedback error={error} />;
   }
 
-
   return (
     <Card bg="bookish.1" bd="solid 1px bookish.9" withBorder>
       <Group justify="space-between" align="start">
         <Stack gap={0}>
-          <Title order={4} fw={500} c="wine.8">Recent finished tasks</Title>
+          <Title order={4} fw={500} c="wine.8">
+            {t('RetrievalTasks.RecentFinished.title')}
+          </Title>
           <Text c="dimmed" size="sm">
-            Executions completed in the last {hoursBack} hours.
+            {t('RetrievalTasks.RecentFinished.subtitle', { hoursBack })}
           </Text>
         </Stack>
         <Button
@@ -83,7 +97,7 @@ const RecentFinishedTasksView = () => {
           size="sm"
           onClick={() => navigate('/book-retrieval/history')}
         >
-          History
+          {t('RetrievalTasks.RecentFinished.historyButton')}
         </Button>
       </Group>
       <Card.Section p="md">

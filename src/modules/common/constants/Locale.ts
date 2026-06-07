@@ -1,6 +1,6 @@
 export const Locales = {
-  enES: 'es-ES',
-  enUS: 'en-US',
+  es: 'es',
+  en: 'en',
 } as const;
 
 export type Locale = typeof Locales[keyof typeof Locales];

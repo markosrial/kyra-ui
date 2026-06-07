@@ -36,12 +36,12 @@ export const TaskStatuses = {
   REGISTERED: {
     key: 'REGISTERED',
     color: '#5c69ac',
-    cancelable: false,
+    cancelable: true,
   },
   UNKNOWN: {
     key: 'UNKNOWN',
     color: '#896459',
-    cancelable: false,
+    cancelable: true,
   },
 } as const satisfies Record<string, TaskStatusProps>;
 

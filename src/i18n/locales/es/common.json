@@ -1,10 +1,13 @@
 {
   "actions": {
     "cancel": "Cancelar",
+    "confirm": "Confirmar",
     "continue": "Continuar",
     "edit": "Editar",
     "goBack": "Volver",
+    "load": "Cargar",
     "logout": "Cerrar sesión",
+    "refresh": "Actualizar",
     "retry": "Reintentar",
     "saveChanges": "Guardar cambios",
     "search": "Buscar"
@@ -60,8 +63,8 @@
       "TITLE": "Título / Saga"
     },
     "locales": {
-      "es-ES": "Español",
-      "en-US": "Inglés"
+      "es": "Español",
+      "en": "Inglés"
     },
     "retrievalPlugins": {
       "GOOGLE": "Google Books API",
@@ -135,6 +138,7 @@
     "completed": "Completado",
     "error": "Error",
     "filters": "Filtros",
+    "lastUpdate": "Última actualización",
     "more": "Más",
     "options": "Opciones",
     "visualization": "Visualización"

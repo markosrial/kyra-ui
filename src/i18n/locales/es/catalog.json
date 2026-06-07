@@ -65,7 +65,8 @@
     "searchBar": {
       "placeholder": "Buscar por palabras clave ..."
     },
-    "title": "Catálogo"
+    "title": "Catálogo",
+    "subtitle": "Encuentra tus libros por palabras clave u otras propiedades de filtrado."
   },
   "Inputs": {
     "AuthorSearch": {
@@ -86,6 +87,7 @@
       "genres": "Géneros",
       "imageLink": "Link imagen",
       "isbn": "ISBN",
+      "isbn13": "ISBN-13",
       "numPages": "Número de páginas",
       "published": "Publicado",
       "published.long": "Fecha de publicación",

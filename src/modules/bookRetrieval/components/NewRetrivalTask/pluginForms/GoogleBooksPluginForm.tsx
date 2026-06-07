@@ -5,21 +5,26 @@ import LocaleSelect from '@/modules/common/components/Inputs/LocaleSelect';
 import type { Locale } from '@/modules/common/constants/Locale';
 import { Button, Group, Stack, Text, TextInput } from '@mantine/core';
 import { formRootRule, useForm } from '@mantine/form';
+import { useRetrievalI18N } from '@/i18n/hooks/useRetrievalI18N';
+import { useCommonI18N } from '@/i18n/hooks/useCommonI18N';
 
 type GoogleBooksPluginFormProps = {
-  loading: boolean,
-  onSubmit: (data: PluginRetrievalParams) => void,
-}
+  loading: boolean;
+  onSubmit: (data: PluginRetrievalParams) => void;
+};
 
 type GoogleBooksFormValues = {
   params: {
-    author: string,
-    subjects: string[],
-    language: Locale | '',
-  }
-}
+    author: string;
+    subjects: string[];
+    language?: Locale | '';
+  };
+};
 
 function GoogleBooksPluginForm({ loading, onSubmit }: GoogleBooksPluginFormProps) {
+  const { t } = useRetrievalI18N();
+  const { t: tc } = useCommonI18N();
+
   const form = useForm({
     initialValues: {
       params: {
@@ -32,7 +37,7 @@ function GoogleBooksPluginForm({ loading, onSubmit }: GoogleBooksPluginFormProps
       params: {
         [formRootRule]: (value) =>
           !value.author.trim() && value.subjects.length === 0 && !value.language.trim()
-            ? 'At least one filter is required'
+            ? t('GoogleBooksPluginForm.validations.authorsRequired')
             : null,
       },
     },
@@ -41,7 +46,10 @@ function GoogleBooksPluginForm({ loading, onSubmit }: GoogleBooksPluginFormProps
   const onSubmitTask = (value: GoogleBooksFormValues) => {
     const data = {
       source: PluginSources.GOOGLE,
-      params: value.params,
+      params: {
+        ...value.params,
+        language: value.params.language?.trim() || undefined,
+      },
     };
     onSubmit(data);
   };
@@ -51,18 +59,18 @@ function GoogleBooksPluginForm({ loading, onSubmit }: GoogleBooksPluginFormProps
       <Stack>
         <TextInput
           {...form.getInputProps('params.author')}
-          label="Author"
-          placeholder="Enter author"
+          label={t('GoogleBooksPluginForm.label.author')}
+          placeholder={t('GoogleBooksPluginForm.placeholder.author')}
         />
         <GenreMultiSelect
           {...form.getInputProps('params.subjects')}
-          label="Subjects"
-          placeholder="Enter subjects"
+          label={t('GoogleBooksPluginForm.label.genres')}
+          placeholder={t('GoogleBooksPluginForm.placeholder.genres')}
         />
         <LocaleSelect
           {...form.getInputProps('params.language')}
-          label="Language"
-          placeholder="Enter language"
+          label={t('GoogleBooksPluginForm.label.language')}
+          placeholder={t('GoogleBooksPluginForm.placeholder.language')}
           clearable
         />
         <Group justify="space-between" mt="md">
@@ -73,11 +81,13 @@ function GoogleBooksPluginForm({ loading, onSubmit }: GoogleBooksPluginFormProps
           ) : (
             <span />
           )}
-          <Button type="submit" loading={loading}>Run</Button>
+          <Button type="submit" loading={loading}>
+            {tc('actions.confirm')}
+          </Button>
         </Group>
       </Stack>
     </form>
   );
-};
+}
 
 export default GoogleBooksPluginForm;

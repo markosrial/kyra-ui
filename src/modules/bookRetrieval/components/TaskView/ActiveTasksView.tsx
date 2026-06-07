@@ -5,11 +5,12 @@ import { useGetActiveTasks } from '@/modules/bookRetrieval/queries/useGetActiveT
 import ErrorFeedback from '@/modules/common/components/Feedback/ErrorFeedback';
 import { Badge, Card, Group, Stack, Text, Title } from '@mantine/core';
 import { keepPreviousData } from '@tanstack/react-query';
+import { useRetrievalI18N } from '@/i18n/hooks/useRetrievalI18N';
 
 type TaskViewContentProps = {
-  data: PageResultDto<RetrievalTaskDto>,
-  isLoading: boolean
-}
+  data: PageResultDto<RetrievalTaskDto>;
+  isLoading: boolean;
+};
 
 function TaskViewContent({ data }: TaskViewContentProps) {
   if (!data || data.items?.length === 0) {
@@ -21,9 +22,10 @@ function TaskViewContent({ data }: TaskViewContentProps) {
       <TasksList tasks={data.items} showFinishDate={false} showActions />
     </Stack>
   );
-};
+}
 
 function ActiveTasksView() {
+  const { t } = useRetrievalI18N();
 
   const { isLoading, isLoadingError, isFetching, data, error } = useGetActiveTasks({
     placeholderData: keepPreviousData,
@@ -46,12 +48,16 @@ function ActiveTasksView() {
     <Card bg="bookish.1" bd="solid 1px bookish.9" p="md" withBorder>
       <Group justify="space-between" align="flex-start">
         <Stack gap={0}>
-          <Title order={4} fw={500} c="wine.8">Active tasks</Title>
+          <Title order={4} fw={500} c="wine.8">
+            {t('RetrievalTasks.Active.title')}
+          </Title>
           <Text c="dimmed" size="sm">
-            Track and operate the active tasks.
+            {t('RetrievalTasks.Active.subtitle')}
           </Text>
         </Stack>
-        <Badge component="span" variant="default">{data.totalElements} running</Badge>
+        <Badge component="span" variant="default">
+          {t('RetrievalTasks.Active.runningLabel', { count: data.totalElements })}
+        </Badge>
       </Group>
       <Card.Section p="md">
         <Stack mt="md">
@@ -60,6 +66,6 @@ function ActiveTasksView() {
       </Card.Section>
     </Card>
   );
-};
+}
 
 export default ActiveTasksView;
