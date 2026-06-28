@@ -10,23 +10,25 @@ interface SidebarRoutesProps {
 }
 
 function SidebarRoutes({ closeSidebar }: SidebarRoutesProps) {
-
   const navigate = useNavigate();
   const visibleRoutes = useVisibleRoutes();
   const { t } = useAppI18N();
 
-  return (<>
-    {visibleRoutes.map((route) => (
-      <NavLink key={route.key}
-               className={classes.nav}
-               label={t(`routes.${route.key}`, `${route.key}`)}
-               onClick={() => {
-                 navigate(route.path);
-                 closeSidebar();
-               }} />
-    ))}
-  </>);
-
+  return (
+    <>
+      {visibleRoutes.map((route) => (
+        <NavLink
+          key={route.key}
+          className={classes.nav}
+          label={t(`routes.${route.key}`, `${route.key}`)}
+          onClick={() => {
+            navigate(route.path);
+            closeSidebar();
+          }}
+        />
+      ))}
+    </>
+  );
 }
 
 export default SidebarRoutes;

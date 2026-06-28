@@ -80,6 +80,9 @@
       "subtitle": "Ejecuciones completadas en las últimas {{hoursBack}} horas.",
       "title": "Tareas finalizadas recientemente"
     },
+    "labels": {
+      "noSearchParams": "Sin parámetros de búsqueda"
+    },
     "table": {
       "actions": "Acciones",
       "completedDates": "Inicio / Fin",

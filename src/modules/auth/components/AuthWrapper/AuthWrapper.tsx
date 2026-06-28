@@ -1,8 +1,5 @@
 import { initReauthenticationCallback } from '@/clients/common/appFetch';
-import {
-  removeServiceToken,
-  setServiceToken,
-} from '@/clients/common/clientToken';
+import { removeServiceToken, setServiceToken } from '@/clients/common/clientToken';
 import { useAuthI18N } from '@/i18n/hooks/useAuthI18N';
 import SigningFeedback from '@/modules/auth/components/AuthFeedback/SigningFeedback';
 import { AuthAction } from '@/modules/auth/constants/AuthActionEnum';
@@ -40,8 +37,7 @@ function AuthWrapper({ children }: AuthWrapperProps) {
   // Retry from silent error
   useEffect(() => {
     const isSilentError =
-      auth.error?.source === AuthAction.SIGNIN_SILENT ||
-      auth.error?.source === AuthAction.RENEW_SILENT;
+      auth.error?.source === AuthAction.SIGNIN_SILENT || auth.error?.source === AuthAction.RENEW_SILENT;
 
     if (!isSilentError) return;
 
@@ -63,10 +59,7 @@ function AuthWrapper({ children }: AuthWrapperProps) {
 
   if (auth.activeNavigator === AuthAction.SIGNIN_SILENT) {
     return (
-      <SigningFeedback
-        title={t('AuthWrapper.SigninSilent.title')}
-        message={t('AuthWrapper.SigninSilent.message')}
-      />
+      <SigningFeedback title={t('AuthWrapper.SigninSilent.title')} message={t('AuthWrapper.SigninSilent.message')} />
     );
   }
 
@@ -98,9 +91,7 @@ function AuthWrapper({ children }: AuthWrapperProps) {
         })}
         action={
           <>
-            <Button onClick={() => void auth.signinPopup()}>
-              {t('AuthWrapper.AuthenticationError.button')}
-            </Button>
+            <Button onClick={() => void auth.signinPopup()}>{t('AuthWrapper.AuthenticationError.button')}</Button>
           </>
         }
       />
@@ -115,9 +106,7 @@ function AuthWrapper({ children }: AuthWrapperProps) {
         message={t('AuthWrapper.AuthenticationRequired.message')}
         action={
           <>
-            <Button onClick={() => void auth.signinPopup()}>
-              {t('AuthWrapper.AuthenticationRequired.button')}
-            </Button>
+            <Button onClick={() => void auth.signinPopup()}>{t('AuthWrapper.AuthenticationRequired.button')}</Button>
           </>
         }
       />

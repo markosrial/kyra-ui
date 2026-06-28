@@ -1,0 +1,145 @@
+{
+  "AddTrackerModal": {
+    "actions": {
+      "addTracker": "Añadir tracker"
+    },
+    "notification": {
+      "successMessage": "Tracker de libro añadido correctamente."
+    },
+    "title": "Añadir nuevo tracker"
+  },
+  "BookTrackerSection": {
+    "noDataText": "No has añadido una reseña para este libro, ¿quieres añadir una?.",
+    "title": "Reseña"
+  },
+  "DiscardTrackerModal": {
+    "message": "¿Seguro que quieres descartar el tracker sobre este libro?",
+    "title": "Descartar tracker"
+  },
+  "TrackerDetailsCard": {
+    "actions": {
+      "historyButton": "Historial"
+    },
+    "divider": {
+      "dates": "Fechas",
+      "timestamps": "Marcas de tiempo"
+    },
+    "historyTitle": "Historial de cambios",
+    "label": {
+      "reviewAdded": "Reseña agregada"
+    },
+    "title": "Detalles reseña"
+  },
+  "TrackerFavsCard": {
+    "divider": "Capítulos",
+    "label": {
+      "favShip": "Pareja favorita"
+    },
+    "title": "Favoritos"
+  },
+  "TrackerForm": {
+    "dividers": {
+      "details": "Detalles",
+      "favourites": "Favoritos",
+      "rating": "Valoración"
+    },
+    "labels": {
+      "overallRating": "Puntuación global"
+    },
+    "placeholder": {
+      "dropDate": "Introduzca fecha de abandono",
+      "favChapters": "Añada un capítulo (máx. 10)",
+      "favCharacter": "Introduzca personaje favorito",
+      "favShipCharacterA": "Introduzca 1er personaje",
+      "favShipCharacterB": "Introduzca 2do personaje",
+      "finishDate": "Introduzca fecha de fin",
+      "startDate": "Introduzca fecha de inicio",
+      "status": "Seleccione estado"
+    },
+    "validations": {
+      "characterRequired": "Personaje es obligatorio",
+      "dropAfterStart": "Fecha de abandono debe ser posterior a la fecha de inicio",
+      "dropDateRequired": "Fecha de abandono es obligatoria",
+      "finishAfterStart": "Fecha de fin debe ser posterior a la fecha de inicio",
+      "finishDateRequired": "Fecha de fin es obligatoria",
+      "ratingRange": "Valor debe estar entre 1 y 5",
+      "startDateRequired": "Fecha de inicio es obligatoria"
+    }
+  },
+  "TrackerRatingsCard": {
+    "divider": "Por criterios",
+    "ratingTitle": "Puntuación global",
+    "reactionTitle": "Mi reacción",
+    "title": "Valoración"
+  },
+  "TrackerStatsDrawer": {
+    "challengeSection": {
+      "description": "1 libro / mes",
+      "message": "Reto de lectura",
+      "progress": "Progreso",
+      "progressMessage": "{{count}} / 12 libros",
+      "readingBadge": "{{count}} leyendo",
+      "title": "Retos"
+    },
+    "favsSection": {
+      "title": "Favoritos",
+      "top10Authors": "Top 10 - Autores",
+      "top10Genres": "Top 10 - Géneros",
+      "top10Tropes": "Top 10 - Tropos"
+    },
+    "title": "Métricas"
+  },
+  "TrackerStatusButton": {
+    "action": "WTR",
+    "successMessage": "Libro agregado al listado 'Quiero leer'"
+  },
+  "TrackersPage": {
+    "actions": {
+      "stats": "Métricas"
+    },
+    "noReadingListItems": "No hay libros en la lista '{{kind}}'",
+    "subtitle": "Registra trackers sobre tus libros y comprueba tus estadísticas de lectura.",
+    "table": {
+      "columns": {
+        "book": "Libro",
+        "dropDate": "Abandonado",
+        "dropTime": "Tiempo lectura",
+        "finishDate": "Acabado",
+        "finishTime": "Tiempo lectura",
+        "rating": "Valoración",
+        "readingTime": "Leyendo",
+        "startDate": "Empezado"
+      }
+    },
+    "title": "Diario de lecturas"
+  },
+  "UpdateTrackerModal": {
+    "actions": {
+      "updateTracker": "Actualizar tracker"
+    },
+    "notification": {
+      "successMessage": "Tracker de libro actualizado correctamente."
+    },
+    "title": "Modificar tracker de libro"
+  },
+  "props": {
+    "tracker": {
+      "bookTitle": "Título de libro",
+      "dropDate": "Fecha abandono",
+      "ending": "Final",
+      "favouriteChapters": "Capítulos favoritos",
+      "favouriteCharacter": "Personaje favorito",
+      "favouriteShip": "Pareja favorita",
+      "favouriteShipCharacterA": "Pareja favorita (1er pers.)",
+      "favouriteShipCharacterB": "Pareja favorita (2do pers.)",
+      "finishDate": "Fecha fin",
+      "format": "Formato",
+      "love": "Amor",
+      "plot": "Trama",
+      "rating": "Puntuación",
+      "reaction": "Reacción",
+      "startDate": "Fecha inicio",
+      "status": "Estado"
+    }
+  }
+}

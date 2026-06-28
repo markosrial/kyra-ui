@@ -20,6 +20,14 @@ import {
 } from '@/clients/common/appFetch';
 import type { PageResultDto } from '@/clients/common/CommonDtos';
 import axios, { type AxiosInstance } from 'axios';
+import type {
+  MyTrackersSearchDto,
+  TrackerDto,
+  TrackerParamsDto,
+  TrackerStatsDto,
+  TrackerSummaryDto,
+  TrackingOptionsDto,
+} from '@/clients/catalog/TrackingDtos';
 
 const BACKEND_URL = globalThis.runtimeEnv.KYRA_CATALOG_SERVICE_URL;
 
@@ -30,10 +38,7 @@ const kyraCatalogClient: AxiosInstance = axios.create({
 });
 
 kyraCatalogClient.interceptors.request.use(kyraInterceptorRequestOnFulfill);
-kyraCatalogClient.interceptors.response.use(
-  kyraInterceptorResponseOnFulfill,
-  kyraInterceptorResponseOnError,
-);
+kyraCatalogClient.interceptors.response.use(kyraInterceptorResponseOnFulfill, kyraInterceptorResponseOnError);
 
 /** Catalog controller **/
 
@@ -51,7 +56,10 @@ export const getLastPublishedBooks = (page = 0, size = 20, config: FetchConfig =
     ...config,
   });
 
-export const searchBooks = (searchFilter: CatalogSearchDto, config: FetchConfig = {}): Promise<PageResultDto<BookHitDto>> =>
+export const searchBooks = (
+  searchFilter: CatalogSearchDto,
+  config: FetchConfig = {},
+): Promise<PageResultDto<BookHitDto>> =>
   kyraCatalogClient.post('/api/v1/catalog/books/search', searchFilter, config as KyraRequestConfig);
 
 export const getBook = (bookId: string, config = {}): Promise<BookDto> =>
@@ -63,31 +71,46 @@ export const addBook = (book: BookInsertParamsDto): Promise<BookDto> =>
 export const updateBook = (bookId: string, book: BookInsertParamsDto): Promise<BookDto> =>
   kyraCatalogClient.put(`/api/v1/catalog/books/${bookId}`, book);
 
-
-/** Book retrieval controller **/
+/** Book retrieval & drafts controller **/
 
 export const getBookRetrievalOptions = (config: FetchConfig = {}): Promise<RetrievalOptionsDto> =>
   kyraCatalogClient.get('/api/v1/books-retrieval/options', config as KyraRequestConfig);
 
-export const triggerRetrievalTask = (pluginParams: PluginRetrievalParams, config: FetchConfig = {}): Promise<RetrievalTaskDto> =>
+export const triggerRetrievalTask = (
+  pluginParams: PluginRetrievalParams,
+  config: FetchConfig = {},
+): Promise<RetrievalTaskDto> =>
   kyraCatalogClient.post('/api/v1/books-retrieval/tasks/trigger-retrieval', pluginParams, config as KyraRequestConfig);
 
 export const cancelRetrievalTask = (taskId: string, config: FetchConfig = {}): Promise<RetrievalTaskDto> =>
   kyraCatalogClient.put(`/api/v1/books-retrieval/tasks/${taskId}/cancel`, null, config as KyraRequestConfig);
 
-export const getActiveRetrievalTasks = (page = 0, size = 100, config: FetchConfig = {}): Promise<PageResultDto<RetrievalTaskDto>> =>
+export const getActiveRetrievalTasks = (
+  page = 0,
+  size = 100,
+  config: FetchConfig = {},
+): Promise<PageResultDto<RetrievalTaskDto>> =>
   kyraCatalogClient.get('/api/v1/books-retrieval/active-tasks', {
     params: { page, size },
     ...config,
   });
 
-export const getRecentFinishedRetrievalTasks = (hoursBack = 3, page = 0, size = 20, config: FetchConfig = {}): Promise<PageResultDto<RetrievalTaskDto>> =>
+export const getRecentFinishedRetrievalTasks = (
+  hoursBack = 3,
+  page = 0,
+  size = 20,
+  config: FetchConfig = {},
+): Promise<PageResultDto<RetrievalTaskDto>> =>
   kyraCatalogClient.get('/api/v1/books-retrieval/recent-finished-tasks', {
     params: { hoursBack, page, size },
     ...config,
   });
 
-export const searchRetrievalTasks = (page = 0, size = 20, config: FetchConfig = {}): Promise<PageResultDto<RetrievalTaskDto>> =>
+export const searchRetrievalTasks = (
+  page = 0,
+  size = 20,
+  config: FetchConfig = {},
+): Promise<PageResultDto<RetrievalTaskDto>> =>
   kyraCatalogClient.get('/api/v1/books-retrieval/tasks', {
     params: { page, size },
     ...config,
@@ -110,3 +133,35 @@ export const completeBookDrafts = (draftIds: string[], config: FetchConfig = {})
 
 export const discardBookDrafts = (draftIds: string[], config: FetchConfig = {}): Promise<string[]> =>
   kyraCatalogClient.put(`/api/v1/books-retrieval/drafts/discard`, draftIds, config as KyraRequestConfig);
+
+/** Tracking controller **/
+
+export const getTrackingOptions = (config: FetchConfig = {}): Promise<TrackingOptionsDto> =>
+  kyraCatalogClient.get('/api/v1/tracking/options', config as KyraRequestConfig);
+
+export const addMyBookTracker = (tracker: TrackerParamsDto): Promise<TrackerDto> =>
+  kyraCatalogClient.post('/api/v1/tracking/my-trackers', tracker);
+
+export const updateMyBookTracker = (trackerId: number, tracker: TrackerParamsDto): Promise<TrackerDto> =>
+  kyraCatalogClient.put(`/api/v1/tracking/my-trackers/${trackerId}`, tracker);
+
+export const discardMyBookTracker = (trackerId: number): Promise<void> =>
+  kyraCatalogClient.delete(`/api/v1/tracking/my-trackers/${trackerId}`);
+
+export const getMyBookTracker = (trackerId: number): Promise<TrackerDto> =>
+  kyraCatalogClient.get(`/api/v1/tracking/my-trackers/${trackerId}`);
+
+export const getMyTrackerByBook = (bookId: string, config: FetchConfig = {}): Promise<TrackerDto> =>
+  kyraCatalogClient.get(`/api/v1/tracking/my-trackers/by-book/${bookId}`, config as KyraRequestConfig);
+
+export const getMyTrackerStatusByBook = (bookId: string, config: FetchConfig = {}): Promise<string> =>
+  kyraCatalogClient.get(`/api/v1/tracking/my-trackers/by-book/${bookId}/status`, config as KyraRequestConfig);
+
+export const searchMyBookTrackers = (search: MyTrackersSearchDto): Promise<PageResultDto<TrackerSummaryDto>> =>
+  kyraCatalogClient.post('/api/v1/tracking/my-trackers/search', search);
+
+export const getMyTrackersStats = (monthsBack: number = 12, config: FetchConfig = {}): Promise<TrackerStatsDto> =>
+  kyraCatalogClient.get('/api/v1/tracking/my-trackers/stats', {
+    params: { monthsBack },
+    ...config,
+  });

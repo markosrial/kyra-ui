@@ -1,96 +1,26 @@
-import type {
-  GoogleBooksRetrievalParams,
-  HardcoverRetrievalParams,
-  PluginRetrievalParams,
-  RetrievalTaskDto,
-} from '@/clients/catalog/BookRetrievalDtos';
+import type { PluginRetrievalParams, RetrievalTaskDto } from '@/clients/catalog/BookRetrievalDtos';
 import { getTaskStatus } from '@/modules/bookRetrieval/constants/TaskStatus';
 import { useCancelTaskMutation } from '@/modules/bookRetrieval/queries/useCancelTaskMutation';
 import DateFormat from '@/modules/common/components/Dates/DateFormat';
-import { ActionIcon, Badge, Box, ButtonGroup, Group, Stack, Table, Text, Tooltip } from '@mantine/core';
+import { ActionIcon, Badge, Box, ButtonGroup, Group, Stack, Table, Tooltip } from '@mantine/core';
 import { IconPlayerStopFilled } from '@tabler/icons-react';
 import { useMemo } from 'react';
 import { useRetrievalI18N } from '@/i18n/hooks/useRetrievalI18N';
-
-// TODO improve
-// 1. Separate SearchDetails in classes
-// 2. I18N search details
+import GoogleParamsDetails from '@/modules/bookRetrieval/components/TaskView/PluginParamsDetail/GoogleParamsDetails';
+import HardcoverParamsDetails from '@/modules/bookRetrieval/components/TaskView/PluginParamsDetail/HardcoverParamsDetails';
+import { useEnumIntl } from '@/i18n/hooks/useEnumIntl';
 
 type SearchDetailsCellProps = {
   pluginParams: PluginRetrievalParams;
 };
 
-const HARDCOVER_LABELS: Record<keyof HardcoverRetrievalParams, string> = {
-  query: 'Query',
-  queryType: 'Query type',
-};
-
-function HardcoverParamsView({ params }: { params: HardcoverRetrievalParams }) {
-  return (
-    <Stack gap={4}>
-      {Object.entries(params).map(([key, value]) => {
-        if (isEmpty(value)) return null;
-
-        const typedKey = key as keyof HardcoverRetrievalParams;
-
-        return (
-          <Group key={key} gap="xs">
-            <Text fw={500} size="sm">
-              {HARDCOVER_LABELS[typedKey]}:
-            </Text>
-
-            <Text size="sm">{Array.isArray(value) ? value.join(', ') : String(value)}</Text>
-          </Group>
-        );
-      })}
-    </Stack>
-  );
-}
-
-const GOOGLE_LABELS: Record<keyof GoogleBooksRetrievalParams, string> = {
-  title: 'Title',
-  author: 'Author',
-  subjects: 'Subjects',
-  isbn: 'ISBN',
-  language: 'Language',
-};
-
-function GoogleParamsView({ params }: { params: GoogleBooksRetrievalParams }) {
-  return (
-    <Stack gap={4}>
-      {Object.entries(params).map(([key, value]) => {
-        if (isEmpty(value)) return null;
-
-        const typedKey = key as keyof GoogleBooksRetrievalParams;
-
-        return (
-          <Group key={key} gap="xs">
-            <Text fw={500} size="sm">
-              {GOOGLE_LABELS[typedKey]}:
-            </Text>
-
-            <Text size="sm">{Array.isArray(value) ? value.join(', ') : String(value)}</Text>
-          </Group>
-        );
-      })}
-    </Stack>
-  );
-}
-
-function isEmpty(value: unknown): boolean {
-  if (value == null) return true;
-  if (Array.isArray(value)) return value.length === 0;
-  if (typeof value === 'string') return value.trim() === '';
-  return false;
-}
-
 function ParamsView({ pluginParams }: SearchDetailsCellProps) {
   switch (pluginParams.source) {
     case 'GOOGLE':
-      return <GoogleParamsView params={pluginParams.params} />;
+      return <GoogleParamsDetails params={pluginParams.params} />;
 
     case 'HARDCOVER':
-      return <HardcoverParamsView params={pluginParams.params} />;
+      return <HardcoverParamsDetails params={pluginParams.params} />;
 
     default:
       return null;
@@ -142,10 +72,17 @@ type TaskStatusBadgeProps = {
 };
 
 function TaskStatusBadge({ taskStatus }: TaskStatusBadgeProps) {
+  const enumItl = useEnumIntl();
+
   const status = useMemo(() => getTaskStatus(taskStatus), [taskStatus]);
+
+  const statusIntl = useMemo(() => {
+    return enumItl('enums.taskStatuses', status.key);
+  }, [status, enumItl]);
+
   return (
     <Badge radius="sm" color={status.color}>
-      {status.key}
+      {statusIntl}
     </Badge>
   );
 }

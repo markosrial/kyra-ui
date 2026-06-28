@@ -21,7 +21,6 @@ type TaskViewContentProps = {
 };
 
 function TaskViewContent({ data }: TaskViewContentProps) {
-
   const { t } = useRetrievalI18N();
 
   if (!data) {

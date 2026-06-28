@@ -5,12 +5,9 @@ import type { PageResultDto } from '@/clients/common/CommonDtos';
 import { GET_ACTIVE_RETRIEVAL_TASKS } from '@/modules/bookRetrieval/queries/QueryType.js';
 import { useQuery, type UseQueryOptions } from '@tanstack/react-query';
 
-type GetActiveTasksProps = Omit<
-  UseQueryOptions<PageResultDto<RetrievalTaskDto>, AppException>,
-  'queryKey' | 'queryFn'
->;
+type GetActiveTasksProps = Omit<UseQueryOptions<PageResultDto<RetrievalTaskDto>, AppException>, 'queryKey' | 'queryFn'>;
 
-export const useGetActiveTasks = (props : GetActiveTasksProps) => {
+export const useGetActiveTasks = (props: GetActiveTasksProps) => {
   return useQuery({
     queryKey: [GET_ACTIVE_RETRIEVAL_TASKS],
     queryFn: async () => {

@@ -2,7 +2,7 @@ import type { CatalogOptionsDto } from '@/clients/catalog/CatalogDtos';
 import { create } from 'zustand';
 
 interface State extends CatalogOptionsDto {
-  loaded: boolean,
+  loaded: boolean;
 }
 
 interface Actions {
@@ -17,11 +17,12 @@ const initialState: State = {
 
 const useCatalogOptions = create<State & Actions>((set) => ({
   ...initialState,
-  loadCatalogOptions: (data: CatalogOptionsDto): void => set(() => ({
-    genres: data.genres,
-    tropes: data.tropes,
-    loaded: true,
-  })),
+  loadCatalogOptions: (data: CatalogOptionsDto): void =>
+    set(() => ({
+      genres: data.genres,
+      tropes: data.tropes,
+      loaded: true,
+    })),
 }));
 
 export default useCatalogOptions;

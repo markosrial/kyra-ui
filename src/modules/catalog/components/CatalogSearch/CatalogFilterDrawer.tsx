@@ -12,15 +12,14 @@ import { IconClearAll, IconFilter } from '@tabler/icons-react';
 type CatalogFilterDrawerProps = {
   opened: boolean;
   close: () => void;
-}
+};
 
 function CatalogFilterDrawer({ opened, close }: CatalogFilterDrawerProps) {
-
   const { setFilter, cleanFilters, ...state } = useCatalogFilters();
   const { authors, genres, tropes, fromDate, toDate } = state;
   const { applyFilters } = useCatalogSearch();
 
-  const {t} = useCatalogI18N();
+  const { t } = useCatalogI18N();
 
   const onCleanFilters = () => {
     cleanFilters();
@@ -52,7 +51,7 @@ function CatalogFilterDrawer({ opened, close }: CatalogFilterDrawerProps) {
                 value={authors}
                 onChange={(e) => setFilter('authors', e)}
                 maxValues={3}
-                placeholder={t('CatalogPage.filterDrawer.authorsPlaceholder', {max: 3})}
+                placeholder={t('CatalogPage.filterDrawer.authorsPlaceholder', { max: 3 })}
                 clearable
               />
             </Group>
@@ -63,7 +62,7 @@ function CatalogFilterDrawer({ opened, close }: CatalogFilterDrawerProps) {
                 onChange={(e) => setFilter('genres', e)}
                 searchable
                 maxValues={3}
-                placeholder={t('CatalogPage.filterDrawer.genrePlaceholder', {max: 3})}
+                placeholder={t('CatalogPage.filterDrawer.genrePlaceholder', { max: 3 })}
                 hidePickedOptions
                 clearable
               />
@@ -75,7 +74,7 @@ function CatalogFilterDrawer({ opened, close }: CatalogFilterDrawerProps) {
                 onChange={(e) => setFilter('tropes', e)}
                 searchable
                 maxValues={5}
-                placeholder={t('CatalogPage.filterDrawer.tropePlaceholder', {max: 5})}
+                placeholder={t('CatalogPage.filterDrawer.tropePlaceholder', { max: 5 })}
                 hidePickedOptions
                 clearable
               />
@@ -99,8 +98,12 @@ function CatalogFilterDrawer({ opened, close }: CatalogFilterDrawerProps) {
           </Stack>
         </ScrollArea>
         <Group grow>
-          <Button variant="outline" disabled={false/*isLoading*/} onClick={onCleanFilters}
-                  leftSection={<IconClearAll size={16} />}>
+          <Button
+            variant="outline"
+            disabled={false /*isLoading*/}
+            onClick={onCleanFilters}
+            leftSection={<IconClearAll size={16} />}
+          >
             {t('CatalogPage.filterDrawer.cleanButton')}
           </Button>
           <Button onClick={onSearch} leftSection={<IconFilter size={16} />}>
@@ -110,6 +113,6 @@ function CatalogFilterDrawer({ opened, close }: CatalogFilterDrawerProps) {
       </Stack>
     </Drawer>
   );
-};
+}
 
 export default CatalogFilterDrawer;

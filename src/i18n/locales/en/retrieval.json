@@ -80,6 +80,9 @@
       "subtitle": "Execturions completed in the last {{hoursBack}} hours.",
       "title": "Recent finished tasks"
     },
+    "labels": {
+      "noSearchParams": "No search params"
+    },
     "table": {
       "actions": "Actions",
       "completedDates": "Start / Finish",

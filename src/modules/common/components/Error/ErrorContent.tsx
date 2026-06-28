@@ -4,9 +4,9 @@ import { useMemo } from 'react';
 
 type ErrorContentProps = {
   error: AppException;
-}
+};
 
-const ErrorContent = ({error}: ErrorContentProps) => {
+const ErrorContent = ({ error }: ErrorContentProps) => {
   const { mainError, fieldErrors } = useMemo(() => {
     return {
       mainError: error.content?.error || null,
@@ -22,13 +22,13 @@ const ErrorContent = ({error}: ErrorContentProps) => {
     <Stack>
       <div>{mainError}</div>
       <div>
-      {fieldErrors && (
-        <ul className="pl-sm">
-          {fieldErrors.map((fieldError: FieldError, index) => (
-            <li key={index}>{fieldError.message}</li>
-          ))}
-        </ul>
-      )}
+        {fieldErrors && (
+          <ul className="pl-sm">
+            {fieldErrors.map((fieldError: FieldError, index) => (
+              <li key={index}>{fieldError.message}</li>
+            ))}
+          </ul>
+        )}
       </div>
     </Stack>
   );

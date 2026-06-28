@@ -3,10 +3,9 @@ import { Button, type ButtonProps } from '@mantine/core';
 import { useNavigate } from 'react-router';
 
 const BackButton = (props: ButtonProps) => {
-
   const navigate = useNavigate();
   const canGoBack = window.history.length > 2;
-  const {t} = useCommonI18N();
+  const { t } = useCommonI18N();
 
   if (!canGoBack) {
     return null;
@@ -17,7 +16,6 @@ const BackButton = (props: ButtonProps) => {
       {t('actions.goBack')}
     </Button>
   );
-
 };
 
 export default BackButton;

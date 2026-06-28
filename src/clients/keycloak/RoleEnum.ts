@@ -16,9 +16,9 @@ export const UserRoles = {
   QUERY_EXTERNAL_SOURCE_BOOKS: buildKyraCatalogRole('query_external_source_books'),
   READ_BOOK_DRAFTS: buildKyraCatalogRole('read_book_drafts'),
   MANAGE_BOOK_DRAFTS: buildKyraCatalogRole('manage_book_drafts'),
-
-//  READ_YYY: buildKyraYYYRole('read_yyy'),
-//  MANAGE_YYY: buildKyraYYYRole('manage_yyy'),
+  MANAGE_MY_TRACKERS: buildKyraCatalogRole('manage_my_trackers'),
+  //  READ_YYY: buildKyraYYYRole('read_yyy'),
+  //  MANAGE_YYY: buildKyraYYYRole('manage_yyy'),
 } as const;
 
-export type UserRole = typeof UserRoles[keyof typeof UserRoles];
+export type UserRole = (typeof UserRoles)[keyof typeof UserRoles];

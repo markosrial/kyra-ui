@@ -2,16 +2,16 @@ import { create } from 'zustand';
 
 export interface CatalogSearchState {
   filters: {
-    keywords: string,
-    authors: string[],
-    genres: string[],
-    tropes: string[],
-    fromDate: string | null,
-    toDate: string | null,
-  },
-  pagination: { page: number, size: number },
+    keywords: string;
+    authors: string[];
+    genres: string[];
+    tropes: string[];
+    fromDate: string | null;
+    toDate: string | null;
+  };
+  pagination: { page: number; size: number };
   // Helper token to refetch when same filters but an 'applyFilters' action was triggered
-  lastEpochTime: number,
+  lastEpochTime: number;
 }
 
 interface Actions {
@@ -49,7 +49,6 @@ const useCatalogSearch = create<CatalogSearchState & Actions>((set) => ({
     set((state) => ({
       pagination: { ...state.pagination, page: 0 },
     })),
-
 }));
 
 export default useCatalogSearch;

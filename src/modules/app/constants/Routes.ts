@@ -4,13 +4,18 @@ interface Route {
   key: string;
   path: string;
   roles: UserRole[];
-};
+}
 
 const Routes = {
   catalog: {
     key: 'catalog',
     path: '/catalog/books',
     roles: [UserRoles.READ_CATALOG],
+  },
+  diary: {
+    key: 'trackersDiary',
+    path: '/tracking/my-diary',
+    roles: [UserRoles.MANAGE_MY_TRACKERS],
   },
   bookRetrieval: {
     key: 'bookRetrieval',

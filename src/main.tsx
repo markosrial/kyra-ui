@@ -7,7 +7,6 @@ import './i18n';
 import '@assets/styles/global.scss';
 import './main.css';
 
-
 const oidcConfig: AuthProviderProps = {
   authority: globalThis.runtimeEnv.KYRA_UI_OIDC_AUTHORITY_URL,
   client_id: globalThis.runtimeEnv.KYRA_UI_OIDC_CLIENT_ID,
@@ -22,7 +21,6 @@ const oidcConfig: AuthProviderProps = {
   onSigninCallback: () => {
     window.history.replaceState({}, document.title, window.location.pathname);
   },
-
 };
 
 createRoot(document.getElementById('root')!).render(

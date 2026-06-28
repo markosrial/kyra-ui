@@ -4,12 +4,9 @@ import type { SelectOption } from '@/modules/common/types/SelectOption';
 import { useMemo } from 'react';
 
 function usePluginOptions(): SelectOption[] {
-
-  const plugins = useMemo(() =>
-    Object.values(PluginSources), []);
+  const plugins = useMemo(() => Object.values(PluginSources), []);
 
   return useMemoEnumOptions(plugins, 'enums.retrievalPlugins');
-
 }
 
 export default usePluginOptions;

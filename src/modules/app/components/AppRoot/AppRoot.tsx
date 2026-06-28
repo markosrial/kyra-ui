@@ -2,7 +2,7 @@ import { initErrorCallback } from '@/clients/common/appFetch';
 import AppLayout from '@/modules/app/components/AppLayout/AppLayout';
 import AuthWrapper from '@/modules/auth/components/AuthWrapper/AuthWrapper';
 import ErrorContent from '@/modules/common/components/Error/ErrorContent';
-import { Theme } from '@/modules/theming/Theme';
+import { Theme } from '@/theming/Theme';
 import { MantineProvider } from '@mantine/core';
 import { notifications, Notifications } from '@mantine/notifications';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
@@ -21,10 +21,9 @@ const queryClient = new QueryClient({
 });
 
 function AppRoot() {
-
   // Initialize error callback
   useEffect(() => {
-    initErrorCallback(error => {
+    initErrorCallback((error) => {
       notifications.show({
         title: 'Error',
         message: <ErrorContent error={error} />,
@@ -32,7 +31,6 @@ function AppRoot() {
       });
     });
   }, []);
-
 
   return (
     <MantineProvider theme={Theme}>

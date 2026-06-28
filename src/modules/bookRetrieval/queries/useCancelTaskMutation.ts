@@ -9,17 +9,12 @@ import {
 import { useMutation, type UseMutationOptions, useQueryClient } from '@tanstack/react-query';
 
 type CancelTaskMutationProps = {
-  taskId: string,
-  config: FetchConfig,
+  taskId: string;
+  config: FetchConfig;
   onSuccess?: (data: RetrievalTaskDto) => void;
 } & UseMutationOptions<RetrievalTaskDto>;
 
-export function useCancelTaskMutation({
-  taskId,
-  config = {},
-  onSuccess,
-  ...props
-}: CancelTaskMutationProps) {
+export function useCancelTaskMutation({ taskId, config = {}, onSuccess, ...props }: CancelTaskMutationProps) {
   const queryClient = useQueryClient();
 
   return useMutation({
@@ -37,4 +32,4 @@ export function useCancelTaskMutation({
     },
     ...props,
   });
-};
+}
