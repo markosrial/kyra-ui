@@ -10,7 +10,6 @@ type UpdateBookMutationProps = {
 } & UseMutationOptions<BookDto, AppException, BookInsertParamsDto>;
 
 export const useUpdateBookMutation = ({ bookId, onSuccess, ...props }: UpdateBookMutationProps) => {
-
   const queryClient = useQueryClient();
 
   return useMutation({

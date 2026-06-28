@@ -5,13 +5,12 @@ import { useMemo } from 'react';
 import classes from './AuthorList.module.scss';
 
 type AuthorListProps = {
-  prefix?: string,
-  authors?: string[],
-  maxAuthors?: number
+  prefix?: string;
+  authors?: string[];
+  maxAuthors?: number;
 } & TextProps;
 
 function AuthorList({ prefix, authors = [], maxAuthors = 0, ...textProps }: AuthorListProps) {
-
   const { t } = useCommonI18N();
 
   const { visibleAuthors, moreCounter, moreTooltip } = useMemo(() => {
@@ -44,7 +43,6 @@ function AuthorList({ prefix, authors = [], maxAuthors = 0, ...textProps }: Auth
   return (
     <Text {...textProps}>
       {prefix} {visibleAuthors.join(' · ')}
-
       {moreCounter > 0 && (
         <>
           {' · '}
@@ -57,6 +55,6 @@ function AuthorList({ prefix, authors = [], maxAuthors = 0, ...textProps }: Auth
       )}
     </Text>
   );
-};
+}
 
 export default AuthorList;

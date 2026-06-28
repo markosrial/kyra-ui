@@ -5,17 +5,20 @@ import { useNavigate } from 'react-router';
 import classes from './NotFoundPage.module.scss';
 
 function NotFoundPage() {
-
   const navigate = useNavigate();
   const { t } = useSharedI18N();
 
   return (
     <Container className={classes.root}>
       <SimpleGrid spacing={{ base: 40, sm: 80 }} cols={{ base: 1, xs: 2 }}>
-        <Image src={image}  hiddenFrom="xs" alt="Page not found"/>
+        <Image src={image} hiddenFrom="xs" alt="Page not found" />
         <div>
-          <Title order={3} pb="md">{t('NotFoundPage.title')}</Title>
-          <Text c="dimmed" size="md">{t('NotFoundPage.text')}</Text>
+          <Title order={3} pb="md">
+            {t('NotFoundPage.title')}
+          </Title>
+          <Text c="dimmed" size="md">
+            {t('NotFoundPage.text')}
+          </Text>
           <Button variant="outline" size="md" mt="xl" className={classes.control} onClick={() => navigate('/')}>
             {t('NotFoundPage.button')}
           </Button>
@@ -24,7 +27,6 @@ function NotFoundPage() {
       </SimpleGrid>
     </Container>
   );
-
 }
 
 export default NotFoundPage;

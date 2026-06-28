@@ -4,33 +4,22 @@ import type { AuthUser } from '@/modules/auth/store/useAuthUser';
 import { jwtDecode } from 'jwt-decode';
 import type { User } from 'oidc-client-ts';
 
-
 export function mapOidcUserToAuthUser(user: User): AuthUser {
   const claims = jwtDecode<KeycloakClaims>(user.access_token);
 
   const profile = user.profile;
 
-  const name =
-    claims.name ??
-    profile.name ??
-    '';
+  const name = claims.name ?? profile.name ?? '';
 
-  const username =
-    claims.preferred_username ??
-    profile.preferred_username ??
-    '';
+  const username = claims.preferred_username ?? profile.preferred_username ?? '';
 
-  const email =
-    claims.email ??
-    profile.email;
+  const email = claims.email ?? profile.email;
 
-  const emailVerified =
-    claims.email_verified ??
-    Boolean(profile.email_verified);
+  const emailVerified = claims.email_verified ?? Boolean(profile.email_verified);
 
-  const roles = Object.entries(claims.resource_access ?? {})
-    .flatMap(([serviceKey, resource]) =>
-      (resource.roles ?? []).map((role) => buildServiceRole(serviceKey, role)));
+  const roles = Object.entries(claims.resource_access ?? {}).flatMap(([serviceKey, resource]) =>
+    (resource.roles ?? []).map((role) => buildServiceRole(serviceKey, role)),
+  );
 
   return {
     username,

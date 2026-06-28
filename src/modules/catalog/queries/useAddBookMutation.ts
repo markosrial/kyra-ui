@@ -3,12 +3,11 @@ import type { BookDto, BookInsertParamsDto } from '@/clients/catalog/CatalogDtos
 import type { AppException } from '@/clients/common/appFetch';
 import { useMutation, type UseMutationOptions } from '@tanstack/react-query';
 
-export const useAddBookMutation =
-  (props?: UseMutationOptions<BookDto, AppException, BookInsertParamsDto>) => {
-    return useMutation({
-      mutationFn: async (book: BookInsertParamsDto) => {
-        return catalogService.addBook(book);
-      },
-      ...props,
-    });
-  };
+export const useAddBookMutation = (props?: UseMutationOptions<BookDto, AppException, BookInsertParamsDto>) => {
+  return useMutation({
+    mutationFn: async (book: BookInsertParamsDto) => {
+      return catalogService.addBook(book);
+    },
+    ...props,
+  });
+};

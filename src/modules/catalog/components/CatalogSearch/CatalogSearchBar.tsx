@@ -10,7 +10,6 @@ import { type ChangeEvent, useCallback } from 'react';
 import classes from './CatalogSearchBar.module.scss';
 
 function CatalogSearchBar() {
-
   const catalogFilters = useCatalogFilters();
   const { applyFilters } = useCatalogSearch();
   const { keywords, setFilter } = catalogFilters;
@@ -42,15 +41,11 @@ function CatalogSearchBar() {
           disabled={isFetching > 0}
         />
       </div>
-      <Button
-        onClick={() => onSearch()}
-        leftSection={<IconSearch size={16} />}
-        loading={isFetching > 0}
-      >
+      <Button onClick={() => onSearch()} leftSection={<IconSearch size={16} />} loading={isFetching > 0}>
         {tc('actions.search')}
       </Button>
     </Flex>
   );
-};
+}
 
 export default CatalogSearchBar;

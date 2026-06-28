@@ -11,15 +11,14 @@ type NoDataFeedbackProps = {
   showIcon?: boolean;
   backFn?: () => void;
   children?: ReactNode;
-}
+};
 
-function NoDataFeedback({ mainText, showIcon = true, backFn,  children }: NoDataFeedbackProps) {
-
-  const {t} = useCommonI18N();
-  const {t: tShared} = useSharedI18N();
+function NoDataFeedback({ mainText, showIcon = true, backFn, children }: NoDataFeedbackProps) {
+  const { t } = useCommonI18N();
+  const { t: tShared } = useSharedI18N();
 
   const mainTextValue = useMemo(() => {
-    return mainText || tShared('NoDataFeedback.defaultText')
+    return mainText || tShared('NoDataFeedback.defaultText');
   }, [mainText, tShared]);
 
   return (
@@ -28,20 +27,12 @@ function NoDataFeedback({ mainText, showIcon = true, backFn,  children }: NoData
         <Group>{children}</Group>
         <Group c="bookish.9">
           {showIcon && <IconInfoSquareRounded size="28" />}
-          <Text size="lg">
-            {mainTextValue}
-          </Text>
+          <Text size="lg">{mainTextValue}</Text>
         </Group>
-        <Group>
-          {backFn && (
-            <Button onClick={backFn}>
-              {t('actions.goBack')}
-            </Button>
-          )}
-        </Group>
+        <Group>{backFn && <Button onClick={backFn}>{t('actions.goBack')}</Button>}</Group>
       </Stack>
     </Container>
   );
-};
+}
 
 export default NoDataFeedback;

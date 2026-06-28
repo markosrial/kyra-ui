@@ -7,29 +7,19 @@ import AuthorList from '@/modules/catalog/components/AuthorList/AuthorList';
 import classes from '@/modules/catalog/components/BookDetails/BookMainSection.module.scss';
 import UpdateBookModal from '@/modules/catalog/components/UpdateBook/UpdateBookModal';
 import DateFormat from '@/modules/common/components/Dates/DateFormat';
-import {
-  ActionIcon,
-  Box,
-  Button,
-  Divider,
-  Grid,
-  Group,
-  Image,
-  Spoiler,
-  Stack,
-  Text,
-} from '@mantine/core';
+import { ActionIcon, Box, Button, Divider, Grid, Group, Image, Spoiler, Stack, Text } from '@mantine/core';
 import { useClipboard, useDisclosure } from '@mantine/hooks';
 import { IconCopy, IconEdit } from '@tabler/icons-react';
+import TrackerStatusButton from '@/modules/tracking/components/TrackerActions/TrackerStatusButton';
 
 type BookDetailsProps = {
-  book: BookDto
-}
+  book: BookDto;
+};
 
 function BookMainSection({ book }: BookDetailsProps) {
-
   const [editOpened, { open: openEdit, close: closeEdit }] = useDisclosure(false);
   const manageCatalog = useUserHasRole(UserRoles.MANAGE_CATALOG);
+  const manageMyTrackers = useUserHasRole(UserRoles.MANAGE_MY_TRACKERS);
 
   const clipboard = useClipboard({ timeout: 1000 });
 
@@ -39,7 +29,6 @@ function BookMainSection({ book }: BookDetailsProps) {
   if (!book) {
     return null;
   }
-
 
   return (
     <Grid mt="xl" mb="xl" pl="xl" pr="xl">
@@ -62,31 +51,34 @@ function BookMainSection({ book }: BookDetailsProps) {
             <Text c="wine.8" tt="uppercase" fz={{ base: '0.8rem' }} fw={500} lh={1.2}>
               {t('BookDetailsPage.mainSection.details')}
             </Text>
-            {manageCatalog && (
-              <div>
-                <Button leftSection={<IconEdit size={20} />} c="wine.8" variant="transparent" onClick={openEdit}>
-                  {tc('actions.edit')}
-                </Button>
-                <UpdateBookModal opened={editOpened} close={closeEdit} book={book} />
-              </div>
-            )}
+            <Group gap={0}>
+              {manageMyTrackers && (
+                <TrackerStatusButton c="wine.8" variant="transparent" bookId={book.id} bookTitle={book.title} />
+              )}
+              {manageCatalog && (
+                <div>
+                  <Button leftSection={<IconEdit size={20} />} c="wine.8" variant="transparent" onClick={openEdit}>
+                    {tc('actions.edit')}
+                  </Button>
+                  <UpdateBookModal opened={editOpened} close={closeEdit} book={book} />
+                </div>
+              )}
+            </Group>
           </Group>
-          <Text className="ff-georgia"
-                c="dark"
-                fz={{ base: '1.6rem', sm: '2rem', md: '2.8rem' }}
-                fw={400}
-                lh={1.2}>
+          <Text className="ff-georgia" c="dark" fz={{ base: '1.6rem', sm: '2rem', md: '2.8rem' }} fw={400} lh={1.2}>
             {book.title}
           </Text>
-          <AuthorList prefix={t('BookDetailsPage.mainSection.authorsPrefix')}
-                      authors={book.authors}
-                      maxAuthors={2}
-                      className="ff-georgia"
-                      c="bookish.9"
-                      fs="italic"
-                      fz={{ base: '1rem', sm: '1.1rem', md: '1.2rem' }}
-                      fw={400}
-                      lh={1.2} />
+          <AuthorList
+            prefix={t('BookDetailsPage.mainSection.authorsPrefix')}
+            authors={book.authors}
+            maxAuthors={2}
+            className="ff-georgia"
+            c="bookish.9"
+            fs="italic"
+            fz={{ base: '1rem', sm: '1.1rem', md: '1.2rem' }}
+            fw={400}
+            lh={1.2}
+          />
           <Box mt="sm">
             <Divider size="xs" className={classes.divider} />
             <Box
@@ -120,11 +112,14 @@ function BookMainSection({ book }: BookDetailsProps) {
                   {t('props.book.published')}
                 </Text>
                 <Text fz="xl" tt="capitalize" ff="serif">
-                  <DateFormat date={book.published} options={{
-                    day: 'numeric',
-                    month: 'short',
-                    year: 'numeric',
-                  }} />
+                  <DateFormat
+                    date={book.published}
+                    options={{
+                      day: 'numeric',
+                      month: 'short',
+                      year: 'numeric',
+                    }}
+                  />
                 </Text>
               </Box>
 
@@ -146,12 +141,12 @@ function BookMainSection({ book }: BookDetailsProps) {
             <Text c="wine.8" tt="uppercase" fz={{ base: '0.8rem' }} fw={500} lh={1.2}>
               {t('BookDetailsPage.mainSection.synopsis')}
             </Text>
-            <Spoiler maxHeight={75}
-                     showLabel={t('BookDetailsPage.mainSection.synopsisShow')}
-                     hideLabel={t('BookDetailsPage.mainSection.synopsisHide')}>
-              <Text size="md">
-                {book.synopsis}
-              </Text>
+            <Spoiler
+              maxHeight={75}
+              showLabel={t('BookDetailsPage.mainSection.synopsisShow')}
+              hideLabel={t('BookDetailsPage.mainSection.synopsisHide')}
+            >
+              <Text size="md">{book.synopsis}</Text>
             </Spoiler>
           </Stack>
         </Stack>

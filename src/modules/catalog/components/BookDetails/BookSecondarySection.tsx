@@ -4,12 +4,11 @@ import { useEnumIntl } from '@/i18n/hooks/useEnumIntl';
 import { Badge, Card, Grid, Group, Stack, Text } from '@mantine/core';
 
 type BookExtraDetailsProps = {
-  book: BookDto
-}
+  book: BookDto;
+};
 
 function BookSecondarySection({ book }: BookExtraDetailsProps) {
-
-  const {t} = useCatalogI18N();
+  const { t } = useCatalogI18N();
   const tEnum = useEnumIntl();
 
   if (!book) {
@@ -21,15 +20,18 @@ function BookSecondarySection({ book }: BookExtraDetailsProps) {
       <Text size="xl" c="wine.9" tt="uppercase" pl="xl" pr="xl">
         {t('BookDetailsPage.secondarySection.title')}
       </Text>
-      <Grid pl="xl" pr="xl" >
+      <Grid pl="xl" pr="xl">
         <Grid.Col span={{ xs: 12, sm: 6 }}>
           <Card radius="sm" bg="bookish.6" withBorder>
-            <Text size="sm" c="white"  tt="uppercase" fw={600}>
+            <Text size="sm" c="white" tt="uppercase" fw={600}>
               {t('props.book.genres')}
             </Text>
             <Group m="xs" gap="xs">
               {book.genres.map((genre: string, index: number) => (
-                <Badge key={index} size="lg" variant="default">{tEnum('enums.genres', genre)}</Badge>))}
+                <Badge key={index} size="lg" variant="default">
+                  {tEnum('enums.genres', genre)}
+                </Badge>
+              ))}
             </Group>
           </Card>
         </Grid.Col>
@@ -40,7 +42,10 @@ function BookSecondarySection({ book }: BookExtraDetailsProps) {
             </Text>
             <Group m="xs" gap="xs">
               {book.tropes.map((trope: string, index: number) => (
-                <Badge key={index} tt="none" size="lg" variant="default">{tEnum('enums.tropes', trope)}</Badge>))}
+                <Badge key={index} tt="none" size="lg" variant="default">
+                  {tEnum('enums.tropes', trope)}
+                </Badge>
+              ))}
             </Group>
           </Card>
         </Grid.Col>

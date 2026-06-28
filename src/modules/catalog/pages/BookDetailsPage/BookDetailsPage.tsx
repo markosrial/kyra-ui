@@ -7,21 +7,14 @@ import { useBookDetailsQuery } from '@/modules/catalog/queries/useBookDetailsQue
 import BackButton from '@/modules/common/components/Buttons/BackButton';
 import ErrorFeedback from '@/modules/common/components/Feedback/ErrorFeedback';
 import BaseLayout from '@/modules/common/components/Layouts/BaseLayout';
-import {
-  Anchor,
-  Box,
-  Breadcrumbs,
-  Container,
-  Flex,
-  Image,
-  LoadingOverlay,
-  ScrollArea,
-  Text,
-} from '@mantine/core';
+import { Anchor, Box, Breadcrumbs, Container, Flex, Image, LoadingOverlay, ScrollArea, Text } from '@mantine/core';
 import { useNavigate, useParams } from 'react-router';
+import BookTrackerSection from '@/modules/tracking/components/TrackerDetails/BookTrackerSection';
+import useLoadTrackingOptionsEffect from '@/modules/tracking/hooks/useLoadTrackingOptionsEffect';
 
 function BookDetailsPage() {
   useLoadCatalogOptionsEffect();
+  useLoadTrackingOptionsEffect();
 
   const { bookId } = useParams();
   const { data: book, isLoading, error, refetch } = useBookDetailsQuery(bookId || '');
@@ -58,10 +51,8 @@ function BookDetailsPage() {
                 <Anchor c="bookish.9" onClick={() => navigate('/catalog/books')}>
                   {t('BookDetailsPage.breadcrumbs.books')}
                 </Anchor>
-                <Anchor c="bookish.9"  onClick={() => navigate(`/catalog/books/${book.id}`)}>
-                  <Text truncate="end">
-                    {book.title}
-                  </Text>
+                <Anchor c="bookish.9" onClick={() => navigate(`/catalog/books/${book.id}`)}>
+                  <Text truncate="end">{book.title}</Text>
                 </Anchor>
               </Breadcrumbs>
               <BackButton variant="transparent" c="wine.9" />
@@ -79,23 +70,13 @@ function BookDetailsPage() {
               <BookSecondarySection book={book} />
             </Container>
           </Box>
-          {/*<Box bg="bookish.2" p="0">
-            <Container pt="xl" pb="xl">
-              <Stack mt="xl" mb="xl">
-                <Text size="xl" c="wine.8" tt="uppercase" pl="xl" pr="xl">
-                  Review
-                </Text>
-                <Grid pl="xl" pr="xl" >
-                  <Grid.Col span={{ xs: 12, sm: 6 }}>
-                    Sample Content 1
-                  </Grid.Col>
-                  <Grid.Col span={{ xs: 12, sm: 6 }}>
-                    Sample Content 2
-                  </Grid.Col>
-                </Grid>
-              </Stack>
-            </Container>
-          </Box>*/}
+          {book && (
+            <Box bg="bookish.2" p="0">
+              <Container pt="xl" pb="xl">
+                <BookTrackerSection bookId={book.id} bookTitle={book.title} />
+              </Container>
+            </Box>
+          )}
         </ScrollArea>
       </BaseLayout.Main>
     </BaseLayout>

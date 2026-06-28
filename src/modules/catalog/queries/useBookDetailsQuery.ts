@@ -8,6 +8,6 @@ export function useBookDetailsQuery(bookId: string, notifyError = false) {
     queryFn: async () => {
       return await catalogService.getBook(bookId, { showNetworkError: notifyError });
     },
-    enabled: !!bookId
+    enabled: !!bookId,
   });
-};
+}

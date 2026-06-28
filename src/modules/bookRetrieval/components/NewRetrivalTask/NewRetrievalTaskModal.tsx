@@ -1,9 +1,6 @@
-import BookRetrievalPluginSelect
-  from '@/modules/bookRetrieval/components/Inputs/BookRetrievalPluginSelect';
-import GoogleBooksPluginForm
-  from '@/modules/bookRetrieval/components/NewRetrivalTask/pluginForms/GoogleBooksPluginForm';
-import HardcoverPluginForm
-  from '@/modules/bookRetrieval/components/NewRetrivalTask/pluginForms/HarcoverPluginForm';
+import BookRetrievalPluginSelect from '@/modules/bookRetrieval/components/Inputs/BookRetrievalPluginSelect';
+import GoogleBooksPluginForm from '@/modules/bookRetrieval/components/NewRetrivalTask/pluginForms/GoogleBooksPluginForm';
+import HardcoverPluginForm from '@/modules/bookRetrieval/components/NewRetrivalTask/pluginForms/HarcoverPluginForm';
 import { type PluginSource, PluginSources } from '@/modules/bookRetrieval/constants/PluginSource';
 import { useExecuteTaskMutation } from '@/modules/bookRetrieval/queries/useExecuteTaskMutation';
 import NoDataFeedback from '@/modules/common/components/Feedback/NoDataFeedback';
@@ -13,7 +10,7 @@ import { useState } from 'react';
 type ParamsFormSwitchProps = {
   plugin: PluginSource;
   onSuccess: () => void;
-}
+};
 
 function ParamsFormSwitch({ plugin, onSuccess }: ParamsFormSwitchProps) {
   const { isPending, mutate: triggerTask } = useExecuteTaskMutation({ onSuccess });
@@ -22,21 +19,18 @@ function ParamsFormSwitch({ plugin, onSuccess }: ParamsFormSwitchProps) {
 
   return (
     <>
-      {plugin === PluginSources.GOOGLE &&
-        <GoogleBooksPluginForm loading={isPending} onSubmit={triggerTask} />}
-      {plugin === PluginSources.HARDCOVER &&
-        <HardcoverPluginForm loading={isPending} onSubmit={triggerTask} />}
+      {plugin === PluginSources.GOOGLE && <GoogleBooksPluginForm loading={isPending} onSubmit={triggerTask} />}
+      {plugin === PluginSources.HARDCOVER && <HardcoverPluginForm loading={isPending} onSubmit={triggerTask} />}
     </>
   );
-};
+}
 
 type NewRetrievalTaskModalProps = {
   opened: boolean;
   close: () => void;
-}
+};
 
 function NewRetrievalTaskModal({ opened, close }: NewRetrievalTaskModalProps) {
-
   const [plugin, setPlugin] = useState<PluginSource>(PluginSources.GOOGLE);
 
   return (
@@ -57,6 +51,6 @@ function NewRetrievalTaskModal({ opened, close }: NewRetrievalTaskModalProps) {
       </Modal>
     </>
   );
-};
+}
 
 export default NewRetrievalTaskModal;

@@ -129,7 +129,9 @@ const BookDraftRow = ({ draft, selected, expanded, onToggleCheck, onToggleExpand
                   {tc('props.book.synopsis')}
                 </Text>
 
-                <Text size="sm">{draft.book.synopsis || <Text fs="oblique">{t('BookDraftsPage.table.synopsisPlaceholder')}</Text>}</Text>
+                <Text size="sm">
+                  {draft.book.synopsis || <Text fs="oblique">{t('BookDraftsPage.table.synopsisPlaceholder')}</Text>}
+                </Text>
               </Box>
 
               {/* Technical info */}

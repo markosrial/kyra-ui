@@ -1,13 +1,12 @@
 import { Badge, type BadgeProps, Group, Tooltip } from '@mantine/core';
 import { useMemo } from 'react';
 
-
 type AuthorBadgeListProps = {
-  authors?: string[],
-  maxAuthors?: number
+  authors?: string[];
+  maxAuthors?: number;
 } & BadgeProps;
 
-function AuthorBadgeList ({ authors = [], maxAuthors = 0, ...badgeProps }: AuthorBadgeListProps) {
+function AuthorBadgeList({ authors = [], maxAuthors = 0, ...badgeProps }: AuthorBadgeListProps) {
   const { visibleAuthors, moreCounter, moreTooltip } = useMemo(() => {
     if (!authors || authors.length === 0) {
       // Return an empty object
@@ -49,6 +48,6 @@ function AuthorBadgeList ({ authors = [], maxAuthors = 0, ...badgeProps }: Autho
       )}
     </Group>
   );
-};
+}
 
 export default AuthorBadgeList;

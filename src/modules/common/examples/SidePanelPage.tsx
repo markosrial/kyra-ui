@@ -3,32 +3,28 @@ import { Button, Drawer, Group, ScrollArea, Text, Title } from '@mantine/core';
 import { useDisclosure } from '@mantine/hooks';
 
 function SidePanelPage() {
-
   const [opened, { open, close }] = useDisclosure(false);
-
 
   return (
     <BaseLayout>
-      <Drawer opened={opened} onClose={close}  />
+      <Drawer opened={opened} onClose={close} />
       <BaseLayout.Header>
         <Group justify="space-between">
           <Title order={5}>Flex scrollable page</Title>
-          <Button variant="subtle" onClick={open}>Action</Button>
+          <Button variant="subtle" onClick={open}>
+            Action
+          </Button>
         </Group>
       </BaseLayout.Header>
       <BaseLayout.Main>
         <ScrollArea className="h-100">
           <article>
             <p>
-              Aliquam erat volutpat. Pellentesque habitant morbi tristique senectus et netus et
-              malesuada fames ac turpis egestas.
-              Vestibulum tortor quam, feugiat vitae, ultricies eget, tempor sit amet, ante.
-
-              Donec eu libero sit amet quam egestas semper. Aenean ultricies mi vitae est. Mauris
-              placerat eleifend leo.
-              Quisque sit amet est et sapien ullamcorper pharetra.
-
-              Vestibulum erat wisi, condimentum sed, commodo vitae, ornare sit amet,
+              Aliquam erat volutpat. Pellentesque habitant morbi tristique senectus et netus et malesuada fames ac
+              turpis egestas. Vestibulum tortor quam, feugiat vitae, ultricies eget, tempor sit amet, ante. Donec eu
+              libero sit amet quam egestas semper. Aenean ultricies mi vitae est. Mauris placerat eleifend leo. Quisque
+              sit amet est et sapien ullamcorper pharetra. Vestibulum erat wisi, condimentum sed, commodo vitae, ornare
+              sit amet,
             </p>
           </article>
         </ScrollArea>

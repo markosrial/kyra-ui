@@ -3,7 +3,6 @@ import useCatalogOptions from '@/modules/catalog/store/useCatalogOptions';
 import { useEffect } from 'react';
 
 function useLoadCatalogOptionsEffect() {
-
   const loaded = useCatalogOptions((state) => state.loaded);
   const loadCatalogOptions = useCatalogOptions((state) => state.loadCatalogOptions);
 

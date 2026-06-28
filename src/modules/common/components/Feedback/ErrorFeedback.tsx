@@ -14,34 +14,23 @@ type ErrorFeedbackProps = {
   retryFn?: () => void;
   textColor?: MantineColor;
   children?: ReactNode;
-}
+};
 
-function ErrorFeedback({
-  mainText,
-  error,
-  retryFn,
-  textColor = 'bookish.9',
-  children,
-}: ErrorFeedbackProps) {
-
-  const {t} = useCommonI18N();
-  const {t: tShared} = useSharedI18N();
+function ErrorFeedback({ mainText, error, retryFn, textColor = 'bookish.9', children }: ErrorFeedbackProps) {
+  const { t } = useCommonI18N();
+  const { t: tShared } = useSharedI18N();
 
   const mainTextValue = useMemo(() => {
-    return mainText || tShared('ErrorFeedback.defaultText')
+    return mainText || tShared('ErrorFeedback.defaultText');
   }, [mainText, tShared]);
 
   return (
     <Container className={classes.root}>
       <Stack className="py-md" align="center" justify="center" gap="md">
-        <Group>
-          {children}
-        </Group>
+        <Group>{children}</Group>
         <Group c={textColor}>
           <IconAlertSquareRounded size="28" />
-          <Text size="lg">
-            {mainTextValue}
-          </Text>
+          <Text size="lg">{mainTextValue}</Text>
         </Group>
         {error && (
           <Group>
@@ -58,6 +47,6 @@ function ErrorFeedback({
       </Stack>
     </Container>
   );
-};
+}
 
 export default ErrorFeedback;

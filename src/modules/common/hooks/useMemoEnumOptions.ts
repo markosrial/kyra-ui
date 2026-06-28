@@ -2,10 +2,7 @@ import { useCommonI18N } from '@/i18n/hooks/useCommonI18N';
 import type { SelectOption } from '@/modules/common/types/SelectOption';
 import { useMemo } from 'react';
 
-function useMemoEnumOptions(
-  values: string[],
-  i18nKey: string
-): SelectOption[] {
+function useMemoEnumOptions(values: string[], i18nKey: string): SelectOption[] {
   const { t } = useCommonI18N();
 
   return useMemo((): SelectOption[] => {

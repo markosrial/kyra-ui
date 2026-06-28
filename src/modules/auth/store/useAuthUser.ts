@@ -1,15 +1,15 @@
 import { create } from 'zustand';
 
 export interface AuthUser {
-  name: string,
-  username: string,
-  email?: string,
-  emailVerified: boolean,
-  roles: string[],
+  name: string;
+  username: string;
+  email?: string;
+  emailVerified: boolean;
+  roles: string[];
 }
 
 interface State {
-  authUser: AuthUser | null,
+  authUser: AuthUser | null;
 }
 
 interface Actions {

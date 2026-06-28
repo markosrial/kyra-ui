@@ -1,10 +1,4 @@
-import {
-  Button,
-  createTheme,
-  type MantineColorsTuple,
-  Notification,
-  ScrollArea,
-} from '@mantine/core';
+import { Button, createTheme, type MantineColorsTuple, Notification, ScrollArea } from '@mantine/core';
 
 const bookishColor: MantineColorsTuple = [
   '#f5f3ef',
@@ -16,7 +10,7 @@ const bookishColor: MantineColorsTuple = [
   '#b59766',
   '#9b7e4a',
   '#8a6f3f',
-  '#795f31'
+  '#795f31',
 ];
 
 const wineColor: MantineColorsTuple = [
@@ -29,7 +23,7 @@ const wineColor: MantineColorsTuple = [
   '#c24746',
   '#ab3837',
   '#8f2d2d',
-  '#872628'
+  '#872628',
 ];
 
 export const Theme = createTheme({
@@ -47,15 +41,15 @@ export const Theme = createTheme({
     }),
     ScrollArea: ScrollArea.extend({
       defaultProps: {
-        scrollbarSize: 7
-      }
+        scrollbarSize: 7,
+      },
     }),
     Notification: Notification.extend({
       defaultProps: {
         radius: 'md',
-        bg: "white",
-        withBorder: true
-      }
-    })
+        bg: 'white',
+        withBorder: true,
+      },
+    }),
   },
 });

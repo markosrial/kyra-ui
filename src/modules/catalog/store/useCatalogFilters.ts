@@ -1,12 +1,12 @@
 import { create } from 'zustand';
 
 interface State {
-  keywords: string,
-  authors: string[],
-  genres: string[],
-  tropes: string[],
-  fromDate: string | null,
-  toDate: string | null,
+  keywords: string;
+  authors: string[];
+  genres: string[];
+  tropes: string[];
+  fromDate: string | null;
+  toDate: string | null;
 }
 
 interface Actions {
@@ -30,10 +30,11 @@ const useCatalogFilters = create<State & Actions>((set) => ({
       ...state,
       [key]: value,
     })),
-  cleanFilters: () =>  set((state) => ({
-    ...initialState,
-    keywords: state.keywords,
-  }))
+  cleanFilters: () =>
+    set((state) => ({
+      ...initialState,
+      keywords: state.keywords,
+    })),
 }));
 
 export default useCatalogFilters;
