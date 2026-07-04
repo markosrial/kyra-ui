@@ -11,7 +11,6 @@ export function useCatalogSearchQuery() {
     queryKey: [SEARCH_CATALOG, queryParams],
 
     queryFn: async () => {
-
       const { filters, pagination } = queryParams;
       const { keywords, authors, genres, tropes, fromDate, toDate } = filters;
       const { page, size } = pagination;
@@ -24,11 +23,7 @@ export function useCatalogSearchQuery() {
       let toDateParsed = parseDate(toDate);
       if (toDateParsed) {
         // last day of the month
-        toDateParsed = new Date(
-          toDateParsed.getFullYear(),
-          toDateParsed.getMonth() + 1,
-          0
-        );
+        toDateParsed = new Date(toDateParsed.getFullYear(), toDateParsed.getMonth() + 1, 0);
       }
 
       const isFiltering =

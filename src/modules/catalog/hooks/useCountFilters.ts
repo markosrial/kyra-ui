@@ -2,11 +2,9 @@ import useCatalogFilters from '@/modules/catalog/store/useCatalogFilters';
 import { useMemo } from 'react';
 
 function useCountFilters(): number {
-
   const catalogFilters = useCatalogFilters();
 
   return useMemo(() => {
-
     const { authors, genres, tropes, fromDate, toDate } = catalogFilters;
 
     let count = 0;
@@ -29,7 +27,6 @@ function useCountFilters(): number {
 
     return count;
   }, [catalogFilters]);
-
 }
 
 export default useCountFilters;

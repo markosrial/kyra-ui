@@ -18,8 +18,7 @@ function CatalogPage() {
   useLoadCatalogOptionsEffect();
 
   const [opened, { open, close }] = useDisclosure(false);
-  const [addBookOpened, { open: openAddBook, close: closeAddBook }] =
-    useDisclosure(false);
+  const [addBookOpened, { open: openAddBook, close: closeAddBook }] = useDisclosure(false);
   const numFilters = useCountFilters();
   const manageCatalog = useUserHasRole(UserRoles.MANAGE_CATALOG);
 

@@ -47,12 +47,10 @@ function AuthorSearchMultiSelect({ value, onChange, ...props }: MultiSelectProps
       hidePickedOptions
       rightSection={loading ? <Loader size={16} /> : undefined}
       nothingFoundMessage={
-        searchValue.trim() !== '' &&
-        !loading &&
-        t('Inputs.AuthorSearch.nothingFoundText', { text: searchValue.trim() })
+        searchValue.trim() !== '' && !loading && t('Inputs.AuthorSearch.nothingFoundText', { text: searchValue.trim() })
       }
     />
   );
-};
+}
 
 export default AuthorSearchMultiSelect;

@@ -3,7 +3,7 @@ import { Loader, TagsInput, type TagsInputProps } from '@mantine/core';
 import { useDebouncedCallback } from '@mantine/hooks';
 import { useState } from 'react';
 
-function AuthorSearchTagsInput({ value, onChange, ...props }: TagsInputProps){
+function AuthorSearchTagsInput({ value, onChange, ...props }: TagsInputProps) {
   const [data, setData] = useState<string[]>([]);
   const [searchValue, setSearchValue] = useState<string>('');
   const [loading, setLoading] = useState<boolean>(false);
@@ -44,6 +44,6 @@ function AuthorSearchTagsInput({ value, onChange, ...props }: TagsInputProps){
       rightSection={loading ? <Loader size={16} /> : undefined}
     />
   );
-};
+}
 
 export default AuthorSearchTagsInput;

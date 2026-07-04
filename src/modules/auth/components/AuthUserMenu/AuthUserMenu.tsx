@@ -7,7 +7,6 @@ import { useAuth } from 'react-oidc-context';
 import classes from './AuthUserMenu.module.scss';
 
 function AuthUserMenu() {
-
   const auth = useAuth();
   const user = useAuthUser((state) => state.authUser);
   const { t } = useCommonI18N();
@@ -17,12 +16,7 @@ function AuthUserMenu() {
   }
 
   return (
-    <Menu
-      width={260}
-      position="bottom-end"
-      transitionProps={{ transition: 'pop-top-right' }}
-      withinPortal
-    >
+    <Menu width={260} position="bottom-end" transitionProps={{ transition: 'pop-top-right' }} withinPortal>
       <Menu.Target>
         <UnstyledButton>
           <Group gap={7}>
@@ -33,8 +27,11 @@ function AuthUserMenu() {
       </Menu.Target>
       <Menu.Dropdown className={classes.root}>
         <Menu.Label>{t('labels.options')}</Menu.Label>
-        <Menu.Item className={classes.item} leftSection={<IconLogout size={16} stroke={1.5} />}
-                   onClick={() => void auth.signoutRedirect()}>
+        <Menu.Item
+          className={classes.item}
+          leftSection={<IconLogout size={16} stroke={1.5} />}
+          onClick={() => void auth.signoutRedirect()}
+        >
           {t('actions.logout')}
         </Menu.Item>
       </Menu.Dropdown>

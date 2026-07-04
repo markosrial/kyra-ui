@@ -5,14 +5,14 @@ import { useMutation, type UseMutationOptions, useQueryClient } from '@tanstack/
 
 type CompleteBookDraftsMutationProps = {
   onSuccess?: (data: string[]) => void;
-  notifyError?: boolean
+  notifyError?: boolean;
 } & UseMutationOptions<string[], AppException, string[]>;
 
 export const useCompleteBookDraftsMutation = ({
   onSuccess,
   notifyError = false,
   ...props
-}: CompleteBookDraftsMutationProps = {} ) => {
+}: CompleteBookDraftsMutationProps = {}) => {
   const queryClient = useQueryClient();
 
   return useMutation({
@@ -22,7 +22,7 @@ export const useCompleteBookDraftsMutation = ({
     // Wrap onSuccess with query invalidation
     onSuccess: (data) => {
       // Reload drafts lists
-      void queryClient.invalidateQueries({queryKey: [SEARCH_BOOK_DRAFTS]});
+      void queryClient.invalidateQueries({ queryKey: [SEARCH_BOOK_DRAFTS] });
       onSuccess?.(data);
     },
     ...props,

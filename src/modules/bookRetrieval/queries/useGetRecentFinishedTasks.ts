@@ -6,18 +6,11 @@ import { GET_RECENT_FINISHED_RETRIEVAL_TASKS } from '@/modules/bookRetrieval/que
 import { useQuery, type UseQueryOptions } from '@tanstack/react-query';
 
 type GetRecentFinishedTasksProps = {
-  hoursBack?: number,
-  page: number
-} & Omit<
-  UseQueryOptions<PageResultDto<RetrievalTaskDto>, AppException>,
-  'queryKey' | 'queryFn'
->;
+  hoursBack?: number;
+  page: number;
+} & Omit<UseQueryOptions<PageResultDto<RetrievalTaskDto>, AppException>, 'queryKey' | 'queryFn'>;
 
-export const useGetRecentFinishedTasks = ({
-  hoursBack = 3,
-  page,
-  ...props
-}: GetRecentFinishedTasksProps) => {
+export const useGetRecentFinishedTasks = ({ hoursBack = 3, page, ...props }: GetRecentFinishedTasksProps) => {
   return useQuery({
     queryKey: [GET_RECENT_FINISHED_RETRIEVAL_TASKS, page],
     queryFn: async () => {

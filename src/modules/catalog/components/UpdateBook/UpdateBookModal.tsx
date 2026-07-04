@@ -16,8 +16,8 @@ import { useTranslation } from 'react-i18next';
 type UpdateBookModalProps = {
   opened: boolean;
   close: () => void;
-  book: BookDto
-}
+  book: BookDto;
+};
 
 type BookFormValues = {
   isbn: string;
@@ -29,10 +29,9 @@ type BookFormValues = {
   synopsis: string;
   imageLink: string;
   numPages?: number;
-}
+};
 
 const UpdateBookModal = ({ opened, close, book }: UpdateBookModalProps) => {
-
   const { t } = useCatalogI18N();
   const { t: tc } = useCommonI18N();
   const { i18n } = useTranslation();

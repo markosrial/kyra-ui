@@ -24,20 +24,8 @@ function BaseLayoutHeader({ children, className }: BaseLayoutSectionProps) {
   return <div className={clsx(classes.header, className)}>{children}</div>;
 }
 
-function BaseLayoutMain({
-  children,
-  className,
-}: BaseLayoutMainProps) {
-  return (
-    <div
-      className={clsx(
-        classes.content,
-        className
-      )}
-    >
-      {children}
-    </div>
-  );
+function BaseLayoutMain({ children, className }: BaseLayoutMainProps) {
+  return <div className={clsx(classes.content, className)}>{children}</div>;
 }
 
 function BaseLayoutFooter({ children, className }: BaseLayoutSectionProps) {

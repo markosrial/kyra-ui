@@ -6,13 +6,8 @@ import BookDetailsPage from '@/modules/catalog/pages/BookDetailsPage/BookDetails
 import CatalogPage from '@/modules/catalog/pages/CatalogPage/CatalogPage';
 import NotFoundPage from '@/modules/common/pages/NotFoundPage/NotFoundPage';
 import BookDraftsPage from '@/modules/bookRetrieval/pages/BookDraftsPage/BookDraftsPage';
-import {
-  AppShell,
-  AppShellHeader,
-  AppShellMain,
-  AppShellNavbar,
-  ScrollArea,
-} from '@mantine/core';
+import TrackerDiaryPage from '@/modules/tracking/pages/TrackerDiaryPage/TrackerDiaryPage';
+import { AppShell, AppShellHeader, AppShellMain, AppShellNavbar, ScrollArea } from '@mantine/core';
 import { useDisclosure } from '@mantine/hooks';
 import { Navigate, Route, Routes } from 'react-router';
 
@@ -40,19 +35,13 @@ function AppLayout() {
       </AppShellNavbar>
       <AppShellMain className={classes.main}>
         <Routes>
-          <Route
-            index
-            path="/"
-            element={<Navigate to="/catalog/books" replace />}
-          />
+          <Route index path="/" element={<Navigate to="/catalog/books" replace />} />
           <Route path="/catalog/books" element={<CatalogPage />} />
           <Route path="/catalog/books/:bookId" element={<BookDetailsPage />} />
           <Route path="/book-retrieval" element={<RetrievalTasksPage />} />
-          <Route
-            path="/book-retrieval/history"
-            element={<RetrievalTasksHistoryPage />}
-          />
+          <Route path="/book-retrieval/history" element={<RetrievalTasksHistoryPage />} />
           <Route path="/book-drafts" element={<BookDraftsPage />} />
+          <Route path="/tracking/my-diary" element={<TrackerDiaryPage />} />
           <Route path="*" element={<NotFoundPage />} />
         </Routes>
       </AppShellMain>

@@ -5,7 +5,7 @@ import { useMutation, type UseMutationOptions, useQueryClient } from '@tanstack/
 
 type DiscardBookDraftsMutationProps = {
   onSuccess?: (data: string[]) => void;
-  notifyError?: boolean
+  notifyError?: boolean;
 } & UseMutationOptions<string[], AppException, string[]>;
 
 export const useDiscardBookDraftsMutation = ({
@@ -22,7 +22,7 @@ export const useDiscardBookDraftsMutation = ({
     // Wrap onSuccess with query invalidation
     onSuccess: (data) => {
       // Reload drafts lists
-      void queryClient.invalidateQueries({queryKey: [SEARCH_BOOK_DRAFTS]});
+      void queryClient.invalidateQueries({ queryKey: [SEARCH_BOOK_DRAFTS] });
       onSuccess?.(data);
     },
     ...props,

@@ -1,10 +1,11 @@
 {
   "routes": {
-    "catalog": "Catálogo",
-    "features": "Funciones",
+    "bookDrafts": "Borradores",
+    "bookDrafts.description": "Valida y acepta versiones de libros pendientes a incorporar al catálogo",
     "bookRetrieval": "Extracción de libros",
     "bookRetrieval.description": "Ejecuta y gestiona tareas de extración de libros sobre fuentes externas",
-    "bookDrafts": "Borradores",
-    "bookDrafts.description": "Valida y acepta versiones de libros pendientes a incorporar al catálogo"
+    "catalog": "Catálogo",
+    "features": "Funciones",
+    "trackersDiary": "Mi diario"
   }
 }

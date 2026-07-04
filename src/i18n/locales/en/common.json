@@ -3,16 +3,23 @@
     "cancel": "Cancel",
     "confirm": "Confirm",
     "continue": "Continue",
+    "discard": "Discard",
     "edit": "Edit",
     "goBack": "Go back",
     "load": "Load",
     "logout": "Logout",
+    "modify": "Modify",
     "refresh": "Refresh",
     "retry": "Retry",
     "saveChanges": "Save changes",
     "search": "Search"
   },
   "enums": {
+    "bookFormats": {
+      "AUDIOBOOK": "Audiobook",
+      "EBOOK": "eBook",
+      "PRINTED": "Printed"
+    },
     "genres": {
       "ADVENTURE": "Adventure",
       "CHILDREN": "Children",
@@ -63,12 +70,25 @@
       "TITLE": "Title / Serie"
     },
     "locales": {
-      "es": "Spanish",
-      "en": "English"
+      "en": "English",
+      "es": "Spanish"
     },
     "retrievalPlugins": {
       "GOOGLE": "Google Books API",
       "HARDCOVER": "Hardcover API"
+    },
+    "taskStatuses": {
+      "CANCELED": "Canceled",
+      "COMPLETED": "Completed",
+      "FAILED": "Failed",
+      "IN_PROGRESS": "In progress",
+      "REGISTERED": "Registered"
+    },
+    "trackerStatuses": {
+      "DROPPED": "Dropped",
+      "FINISHED": "Finished",
+      "READING": "Reading",
+      "WANT_TO_READ": "Want to read"
     },
     "tropes": {
       "AMNESIA": "Amnesia",
@@ -140,7 +160,14 @@
     "filters": "Filters",
     "lastUpdate": "Last update",
     "more": "More",
+    "noData": "No data",
     "options": "Options",
     "visualization": "Visualization"
+  },
+  "time": {
+    "day_one": "{{count}} day",
+    "day_other": "{{count}} days",
+    "month_one": "{{count}} month",
+    "month_other": "{{count}} months"
   }
 }

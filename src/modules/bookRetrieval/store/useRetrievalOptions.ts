@@ -2,7 +2,7 @@ import type { RetrievalOptionsDto } from '@/clients/catalog/BookRetrievalDtos';
 import { create } from 'zustand';
 
 interface State extends RetrievalOptionsDto {
-  loaded: boolean,
+  loaded: boolean;
 }
 
 interface Actions {
@@ -17,11 +17,12 @@ const initialState: State = {
 
 const useRetrievalOptions = create<State & Actions>((set) => ({
   ...initialState,
-  loadRetrievalOptions: (data: RetrievalOptionsDto): void => set(() => ({
-    pluginSources: data.pluginSources,
-    hardcoverQueryTypes: data.hardcoverQueryTypes,
-    loaded: true,
-  })),
+  loadRetrievalOptions: (data: RetrievalOptionsDto): void =>
+    set(() => ({
+      pluginSources: data.pluginSources,
+      hardcoverQueryTypes: data.hardcoverQueryTypes,
+      loaded: true,
+    })),
 }));
 
 export default useRetrievalOptions;

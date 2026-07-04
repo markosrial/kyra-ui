@@ -6,11 +6,8 @@ import { GET_RECENT_FINISHED_RETRIEVAL_TASKS } from '@/modules/bookRetrieval/que
 import { useQuery, type UseQueryOptions } from '@tanstack/react-query';
 
 type SearchTasksProps = {
-  page: number
-} & Omit<
-  UseQueryOptions<PageResultDto<RetrievalTaskDto>, AppException>,
-  'queryKey' | 'queryFn'
->;
+  page: number;
+} & Omit<UseQueryOptions<PageResultDto<RetrievalTaskDto>, AppException>, 'queryKey' | 'queryFn'>;
 
 export const useSearchTasks = ({ page, ...props }: SearchTasksProps) => {
   return useQuery({

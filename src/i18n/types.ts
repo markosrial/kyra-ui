@@ -4,6 +4,6 @@ import { defaultNS, resources } from './config';
 declare module 'i18next' {
   interface CustomTypeOptions {
     defaultNS: typeof defaultNS;
-    resources: typeof resources['es'];
+    resources: (typeof resources)['es'];
   }
 }

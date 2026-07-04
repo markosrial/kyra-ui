@@ -1,0 +1,143 @@
+{
+  "AddTrackerModal": {
+    "actions": {
+      "addTracker": "Add tracker"
+    },
+    "notification": {
+      "successMessage": "Book tracker added successfully."
+    },
+    "title": "Add new tracker"
+  },
+  "BookTrackerSection": {
+    "noDataText": "You have not added a review for this book. Do you want to add one?.",
+    "title": "Review"
+  },
+  "DiscardTrackerModal": {
+    "message": "Are you sure you want to discard this tracker?",
+    "title": "Discard tracker"
+  },
+  "TrackerDetailsCard": {
+    "actions": {
+      "historyButton": "History"
+    },
+    "divider": {
+      "dates": "Dates",
+      "timestamps": "Timestamps"
+    },
+    "historyTitle": "Changes history",
+    "label": {
+      "reviewAdded": "Review added"
+    },
+    "title": "Review details"
+  },
+  "TrackerFavsCard": {
+    "divider": "Chapters",
+    "label": {
+      "favShip": "Favourite ship"
+    },
+    "title": "Favourites"
+  },
+  "TrackerForm": {
+    "dividers": {
+      "details": "Details",
+      "favourites": "Favourites",
+      "rating": "Rating"
+    },
+    "labels": {
+      "overallRating": "Overall rating"
+    },
+    "placeholder": {
+      "dropDate": "Enter drop date",
+      "favChapters": "Add a chapter (10 max.)",
+      "favCharacter": "Enter favourite character",
+      "favShipCharacterA": "Enter 1st character",
+      "favShipCharacterB": "Enter 2nd character",
+      "finishDate": "Enter finish date",
+      "startDate": "Enter start date",
+      "status": "Select status"
+    },
+    "validations": {
+      "characterRequired": "Character is required",
+      "dropAfterStart": "Drop date must be after start date",
+      "dropDateRequired": "Drop date is required",
+      "finishAfterStart": "Finish date must be after start date",
+      "finishDateRequired": "Finish date is required",
+      "ratingRange": "Value must be between 1 and 5",
+      "startDateRequired": "Start date is required"
+    }
+  },
+  "TrackerRatingsCard": {
+    "divider": "By criteria",
+    "ratingTitle": "Overall rating",
+    "reactionTitle": "My reaction",
+    "title": "Ratings"
+  },
+  "TrackerStatsDrawer": {
+    "challengeSection": {
+      "description": "1 book / mes",
+      "message": "Reading challenge",
+      "progress": "Progress",
+      "progressMessage": "{{count}} / 12 books",
+      "readingBadge": "{{count}} reading",
+      "title": "Challenges"
+    },
+    "favsSection": {
+      "title": "Favourites",
+      "top10Authors": "Top 10 - Authors",
+      "top10Genres": "Top 10 - Genres",
+      "top10Tropes": "Top 10 - Tropes"
+    },
+    "title": "Stats"
+  },
+  "TrackerStatusButton": {
+    "action": "WRT",
+    "successMessage": "Book added into 'Want to read' list"
+  },
+  "TrackersPage": {
+    "actions": {
+      "stats": "Stats"
+    },
+    "noReadingListItems": "No books in the '{{kind}}' list",
+    "subtitle": "Track your books and check your reading stats.",
+    "table": {
+      "columns": {
+        "book": "Book",
+        "dropDate": "Drop date",
+        "dropTime": "Drop time",
+        "finishDate": "Finish date",
+        "finishTime": "Finish time",
+        "rating": "Rating",
+        "readingTime": "Reading time",
+        "startDate": "Start date"
+      }
+    },
+    "title": "Trackers diary"
+  },
+  "UpdateTrackerModal": {
+    "actions": {
+      "updateTracker": "Modify tracker"
+    },
+    "notification": {
+      "successMessage": "Book tracker updated successfully."
+    },
+    "title": "Modify book tracker"
+  },
+  "props": {
+    "tracker": {
+      "dropDate": "Drop date",
+      "ending": "Ending",
+      "favouriteChapters": "Favourite chapters",
+      "favouriteCharacter": "Favourite character",
+      "favouriteShipCharacterA": "Favourite ship (1er character)",
+      "favouriteShipCharacterB": "Favourite ship (2do character)",
+      "finishDate": "Finish date",
+      "format": "Format",
+      "love": "Love",
+      "plot": "Plot",
+      "rating": "Rating",
+      "reaction": "Reaction",
+      "startDate": "Start date",
+      "status": "Status"
+    }
+  }
+}
